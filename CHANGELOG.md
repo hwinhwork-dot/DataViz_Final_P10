@@ -14,6 +14,12 @@ Every member and every AI agent adds an entry **at the top** of this file in the
 
 ---
 
+## 2026-11-29 · Week 7 of the app drawn as a dashed estimate in Chart 3, on the analysis site and in the slides
+**Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
+**Changed:** Since 24 November the presentation site has shown the app basket of week 7 as a dashed estimate (comment [b] of the script), while Chart 3 of M4.3, Hình 8 of the analysis site and slide 6 still left a gap. All of them now show the same estimate. Red tilapia, which has no usable app price in week 7, takes its mean app price of weeks 6 and 8 (120,083 VND per kg), so the app basket of week 7 is about 1,349,687 VND, 32.4% above the wet market. The estimate has an open point on a dashed line and a note under the chart. The data keep the gap, and no number of the analysis uses the estimate, so the title still gives 27% to 32% for the complete weeks. The notebook ran again from top to bottom with no error, and only Chart 3 changed. The AI log appendix of the notebook now also holds the rows of 24 to 29 November.
+**Files:** `notebooks/P10_Final_Team10.ipynb`, `report/figures/m4_chart3_basket_weeks.png`, `site/index.html`, `slides/P10_Gia_cua_mot_bua_toi.pptx`, `report/ai_log.md`, `CHANGELOG.md`.
+**Next:** The analysis site needs a new deployment so that Hình 8 shows the estimate.
+
 ## 2026-11-29 · The M3 note matches the honest and misleading pair after the tofu correction
 **Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
 **Changed:** The notebook drew the pair of Section M3.4 again with the corrected tofu prices, but the text of `report/M3_style.md` still gave the numbers of the first version. The table and the paragraph under the pair now give the numbers that the notebook prints: the misleading column of the app is 6.8 times as tall as the wet market column (its title says "7 TIMES"), the real gap is 29%, and the cut axis still starts at 980,000 VND. A search of the notebook, both websites, the README and the reports for the old numbers found no other place.
