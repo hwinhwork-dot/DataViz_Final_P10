@@ -62,11 +62,11 @@ Both charts show the same three numbers: the cost of one basket of our twelve it
 |---|---|---|
 | Form | 3D columns, steep view, no values | 3D columns, low view, values printed |
 | Value axis | Starts at about 980,000 VND | Starts at zero |
-| What the eye sees | The app column is about six times as tall as the wet market column | The app column is about 27% taller than the wet market column |
-| Title | "Delivery apps cost 6 TIMES more!" | "The app basket costs 27% more than the wet market" |
+| What the eye sees | The app column is about seven times as tall as the wet market column | The app column is about 29% taller than the wet market column |
+| Title | "Delivery apps cost 7 TIMES more!" | "The app basket costs 29% more than the wet market" |
 | Labels | None, the reader must guess from the axis | The cost and the gap against the wet market sit on each bar |
 
-**How the misleading chart misleads.** It uses the 3D column style of spreadsheet tools and a cut axis. A bar chart asks the reader to compare lengths. When the axis starts just below the cheapest basket, the reader compares only the tops of the bars, and a gap of 27% makes the app column look about six times as tall as the wet market column. The title repeats the false ratio. In Tufte's terms, the Lie Factor of the left chart is far above 1.
+**How the misleading chart misleads.** It uses the 3D column style of spreadsheet tools and a cut axis. A bar chart asks the reader to compare lengths. When the axis starts just below the cheapest basket, the reader compares only the tops of the bars, and a gap of 29% makes the app column look about seven times as tall as the wet market column. The title repeats the false ratio. In Tufte's terms, the Lie Factor of the left chart is far above 1.
 
 **How a reader can spot it.** The reader can check the lowest number on the y axis. If it is not zero, the bar lengths do not show the values. The reader can also divide the two values on the axis instead of trusting the picture.
 
