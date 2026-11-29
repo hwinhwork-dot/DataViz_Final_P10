@@ -25,7 +25,7 @@ collected,bool,True if a price was entered,0
 usable,bool,True if price_std exists and the row is not an outlier,0
 flags,str,Data quality flags separated by ';',0
 base_week,int64,Week used as 100 in index_w1,0
-index_w1,object,price_std / price_std in base_week × 100,26
+index_w1,object,price_std / price_std in base_week × 100,14
 photo,string,Photo file name or link (optional),576
 note,string,Free note by the collector,570
 cpi_hcmc_mom_all_items,float64,"NSO CPI, Ho Chi Minh City, all items, previous month = 100",360
