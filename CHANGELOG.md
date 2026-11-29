@@ -14,6 +14,12 @@ Every member and every AI agent adds an entry **at the top** of this file in the
 
 ---
 
+## 2026-11-29 · The M3 note matches the honest and misleading pair after the tofu correction
+**Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
+**Changed:** The notebook drew the pair of Section M3.4 again with the corrected tofu prices, but the text of `report/M3_style.md` still gave the numbers of the first version. The table and the paragraph under the pair now give the numbers that the notebook prints: the misleading column of the app is 6.8 times as tall as the wet market column (its title says "7 TIMES"), the real gap is 29%, and the cut axis still starts at 980,000 VND. A search of the notebook, both websites, the README and the reports for the old numbers found no other place.
+**Files:** `report/M3_style.md`, `report/ai_log.md`, `CHANGELOG.md`.
+**Next:** nothing open.
+
 ## 2026-11-29 · Lost work rebuilt, slides of the final talk, a new README, everything merged into main
 **Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
 **Changed:** A cleanup of temporary folders on the computer of the team lead deleted the work made after commit 85cc251 (23 November) before it was committed, and Claude Code rebuilt it. (1) The notebook comes from a replay of every recorded change and a run from top to bottom; it is the same file that the team handed in. (2) The source of both websites comes from their last deployments on Vercel (24 November). (3) The entries of 23 and 24 November below, the rows of the AI log, `story/README.md`, `data/data_cards.md`, `report/M1_frame_the_problem.md` and `tools/build_story_data.py` come from a replay of the recorded scripts. The site data that the rebuilt tools write and every figure of the analysis site are identical, byte for byte, to the files of the live sites; the storyboard of M9 was drawn again from the final site. (4) The slides of the final talk are in `slides/`. (5) `README.md` has a new design with the main results, four charts and three scenes of the presentation site; its images are in `docs/readme/`.
