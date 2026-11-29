@@ -88,7 +88,7 @@ My group uses the template from the brief and leaves the persona and the saving 
 
 > A student who **[persona]** can save **[X to Y]%** of a weekly food basket by buying **[item group]** at the **[channel]**, but this saving **[stays / shrinks]** once **[travel time / delivery fees / food waste]** is counted.
 
-**Our working hypothesis.** The interview suggests that the wet market is cheaper for vegetables and that the supermarket wins on trust for meat. My group expects the delivery app to cost the most, but to be the only option for some late purchases. The eight weeks of our data support this hypothesis: for the same item, district and week, the median supermarket price is about 1.18 times the wet market price (187 matched pairs), and the median app price is about 1.34 times (180 matched pairs, Section M4.2 of the notebook). The data cover two districts only, so the Big Idea speaks about Quận 10 and Quận 3, not the whole city.
+**Our working hypothesis.** The interview suggests that the wet market is cheaper for vegetables and that the supermarket wins on trust for meat. My group expects the delivery app to cost the most, but to be the only option for some late purchases. The eight weeks of our data support this hypothesis: for the same item, district and week, the median supermarket price is about 1.19 times the wet market price (191 matched pairs), and the median app price is about 1.35 times (185 matched pairs, Section M4.2 of the notebook). The data cover two districts only, so the Big Idea speaks about Quận 10 and Quận 3, not the whole city.
 
 ## 5. Proposal on one page (CP1)
 
@@ -117,7 +117,7 @@ The data cards in `data/data_cards.md` describe each source in full. The old GSO
 | Item specification | Each item has a fixed brand, pack and quality note in the overview tab of the sheet |
 | Evidence | A photo of the price tag or a screenshot of the app, with the date visible. Photos keep their original timestamp |
 | Student survey | At least 60 students. The survey asks where students buy food, how often, how much they spend, how long a trip takes and how much food they throw away. It gives the three personas for Q4 |
-| Status on 15 November 2026 | All eight weeks are entered: 576 prices, 558 usable after cleaning, 58 more than the 500 required. The dates of weeks 6 to 8 (18 to 30 November) are later than the export day, so the team checks them against the photos |
+| Status on 23 November 2026 | All eight weeks are entered: 576 prices, 568 usable after cleaning, 68 more than the 500 required. The tofu prices of weeks 2, 4, 5 and 7 were corrected in the sheet on that day. The dates of weeks 7 and 8 (26 to 30 November) are later than the export day, so the team checks them against the photos |
 
 ### 5.4 Risks and plan B
 

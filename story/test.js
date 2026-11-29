@@ -19,12 +19,12 @@
   pill.className = "test-pill";
   pill.setAttribute("role", "status");
   function step() {
-    if (pill.dataset.reviewed) { pill.innerHTML = `<span>Thử nghiệm xong · cảm ơn bạn rất nhiều</span>`; return; }
+    if (pill.dataset.reviewed) { pill.innerHTML = `<span>Thử nghiệm xong, cảm ơn bạn rất nhiều</span>`; return; }
     const t = P.test.get(), done = !!t.m9done;
     const atExplorer = pill.dataset.chon === "1";
-    if (done) pill.innerHTML = `<span>Thử nghiệm · bước 4/4: đánh giá</span><a href="danh-gia.html">Đánh giá</a>`;
-    else if (atExplorer) pill.innerHTML = `<span>Thử nghiệm · bước 3/4: đi chợ cùng An</span>`;
-    else pill.innerHTML = `<span>Thử nghiệm · bước 2/4: xem câu chuyện</span><a href="#s-chon">Đến phần tự chọn</a>`;
+    if (done) pill.innerHTML = `<span>Thử nghiệm, bước 4/4: đánh giá</span><a href="danh-gia.html">Đánh giá</a>`;
+    else if (atExplorer) pill.innerHTML = `<span>Thử nghiệm, bước 3/4: đi chợ cùng An</span>`;
+    else pill.innerHTML = `<span>Thử nghiệm, bước 2/4: xem câu chuyện</span><a href="#s-chon">Đến phần trải nghiệm</a>`;
   }
   function startPill() {
     document.body.appendChild(pill);
@@ -43,13 +43,13 @@
     const W = 440, x0 = 74, bw = 220, max = Math.max(...CH.map(c => v[c]));
     const rows = CH.map((c, i) => {
       const y = 8 + i * 46, w = (v[c] / max) * bw;
-      return `<text x="${x0 - 10}" y="${y + 20}" text-anchor="end" font-size="15" font-weight="600" fill="#26235F">${c}</text>` +
+      return `<text x="${x0 - 10}" y="${y + 20}" text-anchor="end" font-size="15" font-weight="600" fill="#211B17">${c}</text>` +
         `<rect x="${x0}" y="${y}" width="${w}" height="30" rx="5" fill="${col[c]}"/>` +
         `<text x="${x0 + w + 10}" y="${y + 20}" font-size="15" font-weight="700" fill="#1A1A1A">${nf.format(v[c])}đ` +
-        (c === "Chợ" ? "" : `<tspan font-weight="500" fill="#4A4458"> +${Math.round(p[c])}%</tspan>`) + `</text>`;
+        (c === "Chợ" ? "" : `<tspan font-weight="500" fill="#5A4A3E"> +${Math.round(p[c])}%</tspan>`) + `</text>`;
     }).join("");
     return `<h2 style="margin:0 0 4px">Cùng một giỏ hàng, mua qua app đắt hơn chợ ${Math.round(p.App)}%</h2>
-      <p class="note" style="margin:0 0 10px">Giỏ 12 món, trung bình 6 tuần đủ giá, hai quận, chưa tính phí giao</p>
+      <p class="note" style="margin:0 0 10px">Giỏ 12 món, trung bình 7 tuần đủ giá, hai quận, chưa tính phí giao</p>
       <svg viewBox="0 0 ${W} 146" role="img" aria-label="Biểu đồ thanh ngang tiền giỏ hàng ở ba nơi">
       <line x1="${x0}" x2="${x0}" y1="0" y2="146" stroke="#1A1A1A" stroke-width="1.2"/>${rows}</svg>`;
   }
@@ -72,7 +72,7 @@
     const answer = { text: "", choice: "" };
 
     function welcome() {
-      show(`<p class="tag">Thử nghiệm M10 · Nhóm 10, UEH</p>
+      show(`<p class="tag">Thử nghiệm M10 của Nhóm 10, UEH</p>
         <h2>Cảm ơn bạn đã nhận lời thử trang của nhóm em</h2>
         <p>Trang này kể lại kết quả 8 tuần nhóm em đi ghi giá đồ ăn ở chợ, siêu thị và app. Phần thử mất khoảng 10 phút, gồm 4 bước:</p>
         <ol class="test-steps"><li>Nhìn một biểu đồ trong 5 giây, rồi trả lời 2 câu hỏi.</li><li>Xem câu chuyện từ đầu đến cuối.</li>
@@ -81,14 +81,14 @@
         <div class="test-actions"><button type="button" class="cta" data-go="ready">Bắt đầu</button></div>`);
     }
     function ready() {
-      show(`<p class="tag">Bước 1/4 · Thử 5 giây</p><h2>Bạn sẽ thấy một biểu đồ trong 5 giây</h2>
+      show(`<p class="tag">Bước 1/4, Thử 5 giây</p><h2>Bạn sẽ thấy một biểu đồ trong 5 giây</h2>
         <p>Hãy nhìn thật nhanh và nhớ ý chính. Sau 5 giây biểu đồ sẽ ẩn đi.</p>
         <div class="test-actions"><button type="button" class="cta" data-go="chart">Tôi sẵn sàng</button></div>`);
     }
     function chart() {
-      show(`<p class="tag">Bước 1/4 · Thử 5 giây</p><div class="five-chart">${keyChart(F)}</div>
+      show(`<p class="tag">Bước 1/4, Thử 5 giây</p><div class="five-chart">${keyChart(F)}</div>
         <div class="ring"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#F1E3C3" stroke-width="5"/>
-        <circle class="ring-arc" cx="20" cy="20" r="16" fill="none" stroke="#F36FA9" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg>
+        <circle class="ring-arc" cx="20" cy="20" r="16" fill="none" stroke="#C3352B" stroke-width="5" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg>
         <span class="ring-n">5 giây</span></div>`);
       const arc = card.querySelector(".ring-arc"), n = card.querySelector(".ring-n"), t0 = performance.now();
       const tick = t => {
@@ -100,7 +100,7 @@
       requestAnimationFrame(tick);
     }
     function questions() {
-      show(`<p class="tag">Bước 1/4 · Thử 5 giây</p><h2>Biểu đồ vừa rồi nói điều gì?</h2>
+      show(`<p class="tag">Bước 1/4, Thử 5 giây</p><h2>Biểu đồ vừa rồi nói điều gì?</h2>
         <label for="five-text" class="flabel">Viết bằng lời của bạn, một câu là đủ</label>
         <textarea id="five-text" rows="3" maxlength="600"></textarea>
         <p class="flabel" style="margin-top:14px">Theo biểu đồ, mua ở đâu rẻ nhất?</p>
@@ -110,7 +110,7 @@
     }
     function story() {
       P.test.set({ five_sec: { text: answer.text.trim(), choice: answer.choice, correct: answer.choice === "Chợ" } });
-      show(`<p class="tag">Bước 2/4 · Xem câu chuyện</p><h2>Bây giờ mời bạn xem câu chuyện</h2>
+      show(`<p class="tag">Bước 2/4, Xem câu chuyện</p><h2>Bây giờ mời bạn xem câu chuyện</h2>
         <p>Hãy cuộn xuống, hoặc bấm phím mũi tên trên máy tính, để xem từ đầu đến cuối. Mỗi cảnh có hình động, bạn cứ xem hết rồi mới cuộn tiếp.</p>
         <p>Đến cảnh <b>Đến lượt bạn</b>, trò chơi <b>Đi chợ cùng An</b> sẽ tự mở. Chơi xong, phiếu đánh giá mở ngay sau đó.</p>
         <div class="test-actions"><button type="button" class="cta" data-go="close">Xem câu chuyện</button></div>`);

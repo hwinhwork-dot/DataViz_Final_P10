@@ -1,4 +1,4 @@
-/* Giá của bữa tối: scenes, charts and animations.
+/* Giá của một bữa tối: scenes, charts and animations.
    Every number comes from data/facts.json, which tools/build_story_data.py writes from the clean tables. */
 (() => {
   "use strict";
@@ -21,7 +21,7 @@
 
   const NS = "http://www.w3.org/2000/svg";
   const C = { cho: "#B85C38", st: "#1F3D55", app: "#9BBDD6", ink: "#1A1A1A", grey: "#8C8C8C", light: "#D9D9D9",
-              night: "#26235F", cream: "#FFF1C9", pink: "#F36FA9", gold: "#FFE3A3" };
+              night: "#211B17", cream: "#FFF8E8", pink: "#C3352B", gold: "#E8B03A" };
   const CH = ["Chợ", "Siêu thị", "App"];
   const CH_COLOR = { "Chợ": C.cho, "Siêu thị": C.st, "App": C.app };
   const ITEMS = [["SP01", "Thịt heo ba chỉ"], ["SP02", "Rau muống"], ["SP03", "Cá thu"], ["SP04", "Cà chua"], ["SP05", "Thịt bò"],
@@ -75,63 +75,153 @@
   }
 
   function chartBasket(F) {
-    const v = F.basket.vnd, max = v.App, W = 440, x0 = 78, bw = 250;
-    const svg = chartSVG("ch-basket", W, 128, `Biểu đồ cột ngang: giỏ hàng ở chợ ${FMT.vnd(v["Chợ"])}, ở siêu thị ${FMT.vnd(v["Siêu thị"])}, qua app ${FMT.vnd(v.App)}.`);
+    const v = F.basket.vnd, p = F.basket.pct_over_market, max = v.App, W = 440, x0 = 78, bw = 220;
+    const svg = chartSVG("ch-basket", W, 128, `Biểu đồ cột ngang: giỏ hàng ở chợ ${FMT.vnd(v["Chợ"])}, ở siêu thị ${FMT.vnd(v["Siêu thị"])} (đắt hơn chợ ${FMT.pct1(p["Siêu thị"])}), qua app ${FMT.vnd(v.App)} (đắt hơn chợ ${FMT.pct1(p.App)}).`);
     el("line", { x1: x0, x2: x0, y1: 2, y2: 118, class: "axis" }, svg);
     return CH.map((ch, i) => {
       const y = 8 + i * 38, w = (v[ch] / max) * bw;
-      text(svg, x0 - 8, y + 19, ch === "App" ? "App" : ch, "lab", "end");
+      text(svg, x0 - 8, y + 19, ch, "lab", "end");
       const bar = el("rect", { x: x0, y, width: w, height: 26, rx: 4, fill: CH_COLOR[ch], stroke: ch === "App" ? C.st : "none", "stroke-width": 1 }, svg);
       const t = text(svg, x0 + w + 8, y + 18, FMT.vndShort(v[ch]), "val");
+      if (i) el("tspan", { class: "pctx", dx: 6 }, t).textContent = "+" + FMT.pct1(p[ch]);
       el("title", {}, bar).textContent = `${ch}: ${FMT.vnd(v[ch])}`;
       return [bar, t];
     });
   }
 
   function chartFee(F) {
-    const m = F.basket.vnd["Chợ"], a = F.basket.vnd.App, fee = F.fee.one_order_vnd, W = 440, x0 = 92, bw = 240, max = a + fee;
-    const svg = chartSVG("ch-fee", W, 96, `Giỏ hàng ở chợ ${FMT.vnd(m)}; qua app ${FMT.vnd(a)} cộng phí giao ${FMT.vnd(fee)}.`);
-    el("line", { x1: x0, x2: x0, y1: 2, y2: 88, class: "axis" }, svg);
-    text(svg, x0 - 8, 27, "Chợ", "lab", "end");
-    const b1 = el("rect", { x: x0, y: 8, width: (m / max) * bw, height: 26, rx: 4, fill: C.cho }, svg);
-    text(svg, x0 - 8, 71, "App + phí", "lab", "end");
-    const b2 = el("rect", { x: x0, y: 52, width: (a / max) * bw, height: 26, rx: 4, fill: C.app, stroke: C.st, "stroke-width": 1 }, svg);
-    const b3 = el("rect", { x: x0 + (a / max) * bw + 2, y: 52, width: Math.max((fee / max) * bw, 6), height: 26, rx: 4, fill: C.grey }, svg);
-    const t1 = text(svg, x0 + (m / max) * bw + 8, 26, FMT.vndShort(m), "val");
-    const t2 = text(svg, x0 + bw + 12, 70, FMT.vndShort(F.fee.app_with_fee_vnd), "val");
-    const t3 = text(svg, x0 + bw + 12, 90, "phần xám: phí giao", "muted");
-    return { b1, b2, b3, t1, t2, t3 };
+    const v = F.basket.vnd, fee = F.fee.one_order_vnd, W = 440, x0 = 84, bw = 206, max = v.App + fee;
+    const svg = chartSVG("ch-fee", W, 142, `Giỏ hàng ở chợ ${FMT.vnd(v["Chợ"])}, ở siêu thị ${FMT.vnd(v["Siêu thị"])}, qua app ${FMT.vnd(v.App)} cộng một lần phí giao ${FMT.vnd(fee)}.`);
+    el("line", { x1: x0, x2: x0, y1: 2, y2: 120, class: "axis" }, svg);
+    const bars = [], fees = [], texts = [];
+    [["Chợ", v["Chợ"], 0], ["Siêu thị", v["Siêu thị"], 0], ["App kèm phí", v.App, fee]].forEach(([name, val, f], i) => {
+      const y = 8 + i * 38, w = (val / max) * bw, tot = val + f;
+      text(svg, x0 - 8, y + 19, name, "lab", "end");
+      bars.push(el("rect", { x: x0, y, width: w, height: 26, rx: 4, fill: CH_COLOR[CH[i]], stroke: i === 2 ? C.st : "none", "stroke-width": 1 }, svg));
+      if (f) fees.push(el("rect", { x: x0 + w + 2, y, width: Math.max((f / max) * bw, 6), height: 26, rx: 4, fill: C.grey }, svg));
+      const t = text(svg, x0 + (tot / max) * bw + 10, y + 18, FMT.vndShort(tot), "val");
+      if (i) el("tspan", { class: "pctx", dx: 6 }, t).textContent = "+" + FMT.pct1((tot / v["Chợ"] - 1) * 100);
+      texts.push(t);
+    });
+    const note = text(svg, W - 2, 138, "phần xám là phí giao", "muted", "end");
+    return { bars, fees, texts, note };
   }
 
+  // Hình 16 as a dot plot: each food on one line, the wet market at 0, the supermarket and the app as two dots.
+  // Each group sits in its own <g>, so the scene can fade the group that the reader did not pick.
   function chartItems(F) {
-    const rows = F.app_by_item, W = 440, x0 = 128, bw = 240, rh = 22, max = 80;
-    const svg = chartSVG("ch-items", W, rows.length * rh + 10,
-      "Mức app đắt hơn chợ của từng món: " + rows.map(r => `${r.name} ${r.app_pct}%`).join(", "));
-    el("line", { x1: x0, x2: x0, y1: 0, y2: rows.length * rh + 4, class: "axis" }, svg);
-    return rows.map((r, i) => {
-      const y = 4 + i * rh, w = (r.app_pct / max) * bw, col = r.group === "Large channel gap" ? C.cho : C.ink;
-      text(svg, x0 - 8, y + 14, r.name, "lab", "end");
-      const bar = el("rect", { x: x0, y: y + 2, width: w, height: rh - 7, rx: 3, fill: col }, svg);
-      const t = text(svg, x0 + w + 6, y + 14, "+" + r.app_pct + "%", "val");
-      el("title", {}, bar).textContent = `${r.name}: app đắt hơn chợ ${r.app_pct}%`;
+    const rows = F.app_by_item, W = 440, x0 = 118, x1 = 392, rh = 19, hh = 24, lg = 24;
+    const sx = p => x0 + (p / 100) * (x1 - x0);
+    const groups = [["Large channel gap", "Nhóm chênh lớn", C.cho, "large"], ["Small channel gap", "Nhóm chênh nhỏ", C.ink, "small"]];
+    const H = lg + 2 * hh + rows.length * rh + 26;
+    const svg = chartSVG("ch-items", W, H, "Biểu đồ chấm: giá siêu thị và giá app của từng món, tính bằng phần trăm cao hơn giá chợ. "
+      + rows.map(r => `${r.name}: siêu thị +${r.super_pct}%, app +${r.app_pct}%`).join("; "));
+    const leg = el("g", { class: "legend" }, svg);
+    el("circle", { cx: 5, cy: 9, r: 3.5, fill: C.ink }, leg); text(leg, 13, 13, "Chợ", "muted");
+    el("circle", { cx: 52, cy: 9, r: 5.5, fill: C.st, stroke: "#FFF8E8", "stroke-width": 1.4 }, leg); text(leg, 62, 13, "Siêu thị", "muted");
+    el("circle", { cx: 126, cy: 9, r: 5.5, fill: C.app, stroke: C.st, "stroke-width": 1.2 }, leg); text(leg, 136, 13, "App", "muted");
+    text(leg, W, 13, "% cao hơn giá chợ", "muted", "end");
+    [0, 25, 50, 75, 100].forEach(p => {
+      el("line", { x1: sx(p), x2: sx(p), y1: lg + hh - 2, y2: H - 22, class: p ? "grid" : "axis" }, svg);
+      text(svg, sx(p), H - 6, p ? "+" + p + "%" : "giá chợ", "muted", "middle");
+    });
+    const out = [];
+    let y = lg;
+    groups.forEach(([g, name, col, key]) => {
+      const grp = el("g", { class: "grp grp-" + key }, svg);
+      const head = text(grp, 0, y + 15, `${name}, trung vị +${F.groups[g].app_median_pct}%`, "ghead grp-head");
+      head.style.fill = col; head.dataset.f = key;
+      el("title", {}, head).textContent = "Bấm để chỉ xem nhóm này";
+      y += hh;
+      rows.filter(r => r.group === g).forEach(r => {
+        const cy = y + rh / 2;
+        text(grp, x0 - 8, cy + 4, r.name, "lab", "end").style.fill = col;
+        const line = el("line", { x1: sx(0), x2: sx(r.app_pct), y1: cy, y2: cy, stroke: C.light, "stroke-width": 3, "stroke-linecap": "round" }, grp);
+        el("circle", { cx: sx(0), cy, r: 3, fill: C.ink }, grp);
+        const ds = el("circle", { cx: sx(r.super_pct), cy, r: 5.5, fill: C.st, stroke: "#FFF8E8", "stroke-width": 1.4 }, grp);
+        const da = el("circle", { cx: sx(r.app_pct), cy, r: 5.5, fill: C.app, stroke: C.st, "stroke-width": 1.2 }, grp);
+        const t = text(grp, sx(r.app_pct) + 9, cy + 4, "+" + r.app_pct + "%", "val");
+        el("title", {}, da).textContent = `${r.name}: siêu thị +${r.super_pct}%, app +${r.app_pct}%`;
+        const labs = [];
+        if (r.app_pct > 50 && r.super_pct >= .85 * r.app_pct) {       // the supermarket almost as dear as the app (tofu)
+          const bg = el("rect", { x: sx(r.super_pct) - 132, y: cy - 8, width: 122, height: 15, rx: 3, class: "note-bg" }, grp);
+          labs.push(bg, text(grp, sx(r.super_pct) - 12, cy + 3.5, "siêu thị gần bằng app", "note-in", "end"));
+        }
+        out.push({ line, ds, da, t, labs });
+        y += rh;
+      });
+    });
+    return out;
+  }
+
+  // Hình 19 as stacked bars: beef, the other six protein foods, and the five vegetables and fruit, in each channel
+  function chartStructure(F) {
+    const S = F.structure.by_channel, v = F.basket.vnd, W = 440, x0 = 78, bw = 262, max = v.App, k = bw / max;
+    const svg = chartSVG("ch-struct", W, 150, "Cột chồng ngang: tiền giỏ hàng ở ba kênh, chia thành thịt bò, sáu món đạm khác và năm món rau củ quả. "
+      + CH.map(ch => `${ch}: đạm ${S[ch].protein_pct}%, riêng thịt bò ${S[ch].beef_pct}%, rau củ quả ${S[ch].veg_pct}%`).join("; "));
+    [["Thịt bò", C.cho, 0], ["Đạm khác (6 món)", C.grey, 66], ["Rau củ quả (5 món)", C.light, 196]].forEach(([n, col, dx]) => {
+      el("rect", { x: x0 + dx, y: 2, width: 12, height: 12, rx: 2, fill: col }, svg);
+      text(svg, x0 + dx + 17, 12, n, "muted");
+    });
+    const parts = [];
+    CH.forEach((ch, i) => {
+      const y = 26 + i * 40, s = S[ch], tot = v[ch];
+      text(svg, x0 - 8, y + 19, ch, "lab", "end");
+      let x = x0;
+      [[s.beef_vnd, C.cho, "#FFF8E8"], [s.protein_vnd - s.beef_vnd, C.grey, "#FFF8E8"], [s.veg_vnd, C.light, C.ink]].forEach(([val, col, tc]) => {
+        const w = val * k, r = el("rect", { x, y, width: Math.max(w - 2, 1), height: 28, fill: col }, svg);
+        const t = text(svg, x + w / 2 - 1, y + 19, Math.round(val / tot * 100) + "%", "seg", "middle");
+        t.style.fill = tc;
+        el("title", {}, r).textContent = `${ch}: ${FMT.vnd(val)}`;
+        parts.push([r, t]);
+        x += w;
+      });
+      parts.push([null, text(svg, x + 8, y + 19, FMT.vndShort(tot), "val")]);
+    });
+    return parts;
+  }
+
+  // The money gap: the total on one bar split into the two groups of M6, then the gap of each food
+  function chartSplit(F) {
+    const S = F.saving, tot = S.app_minus_market_vnd, a = S.large_group_vnd, b = S.small_group_vnd, sa = a / tot, W = 440, bw = 420;
+    const items = S.by_item, rh = 18, x0 = 116, iw = 244, imax = Math.max(...items.map(r => r.vnd));
+    const svg = chartSVG("ch-split", W, 360,
+      `Khoản app đắt hơn chợ ${FMT.vnd(tot)} mỗi giỏ: sáu món chênh lớn ${FMT.vnd(a)} (${S.large_group_share_pct}%), sáu món chênh nhỏ ${FMT.vnd(b)} (${S.small_group_share_pct}%). `
+      + items.map(r => `${r.name} ${FMT.vnd(r.vnd)}`).join(", "));
+    const head = text(svg, W / 2, 15, "Tổng tiền chênh của cả giỏ: ", "val", "middle");
+    el("tspan", { class: "hv" }, head).textContent = FMT.vndShort(tot);
+    el("tspan", { class: "tot-pct" }, head).textContent = " (100%)";
+    el("path", { d: `M10 33 V25 H${10 + bw} V33`, fill: "none", stroke: C.ink, "stroke-width": 1.2 }, svg);
+    const r1 = el("rect", { x: 10, y: 37, width: bw * sa - 2, height: 32, rx: 4, fill: C.cho }, svg);
+    const r2 = el("rect", { x: 10 + bw * sa + 2, y: 37, width: bw * (1 - sa) - 2, height: 32, rx: 4, fill: C.ink }, svg);
+    const t1 = text(svg, 10 + bw * sa / 2, 58, `Chênh lớn: ${FMT.vndShort(a)} (${S.large_group_share_pct}%)`, "inbar", "middle");
+    const t2 = text(svg, 10 + bw * sa + bw * (1 - sa) / 2, 58, `Chênh nhỏ: ${FMT.vndShort(b)} (${S.small_group_share_pct}%)`, "inbar", "middle");
+    const title = text(svg, 10, 92, "Số tiền app đắt hơn chợ của từng món trong một giỏ", "muted");
+    const leg = el("g", {}, svg);
+    el("rect", { x: 0, y: -9, width: 10, height: 10, rx: 2, fill: C.cho }, leg);
+    text(leg, 14, 0, "Nhóm chênh lớn", "muted").style.fill = C.cho;
+    el("rect", { x: 112, y: -9, width: 10, height: 10, rx: 2, fill: C.ink }, leg);
+    text(leg, 126, 0, "Nhóm chênh nhỏ", "muted");
+    let top = 102;
+    const tw = title.getComputedTextLength(), lw = leg.getBBox().width;
+    if (tw && lw && 10 + tw + 14 + lw <= W) leg.setAttribute("transform", `translate(${W - lw} 92)`);
+    else { leg.setAttribute("transform", "translate(10 109)"); top = 118; }
+    const bars = items.map((r, i) => {
+      const y = top + i * rh, w = (r.vnd / imax) * iw, col = r.group === "Large channel gap" ? C.cho : C.ink;
+      text(svg, x0 - 8, y + 12, r.name, "lab small", "end");
+      const bar = el("rect", { x: x0, y: y + 2, width: w, height: rh - 6, rx: 3, fill: col }, svg);
+      const t = text(svg, x0 + w + 6, y + 12, FMT.vndShort(r.vnd), "lab small");
+      el("title", {}, bar).textContent = `${r.name}: app đắt hơn chợ ${FMT.vnd(r.vnd)} mỗi giỏ`;
       return [bar, t];
     });
-  }
-
-  function chartSplit(F) {
-    const tot = F.saving.app_minus_market_vnd, a = F.saving.large_group_vnd, b = tot - a, W = 440, bw = 420, sa = a / tot;
-    const svg = chartSVG("ch-split", W, 92, `Khoản chênh ${FMT.vnd(tot)} mỗi giỏ: sáu món chênh lớn ${FMT.vnd(a)}, thịt, cá và trứng ${FMT.vnd(b)}.`);
-    const r1 = el("rect", { x: 10, y: 8, width: bw * sa - 2, height: 30, rx: 4, fill: C.cho }, svg);
-    const r2 = el("rect", { x: 10 + bw * sa + 2, y: 8, width: bw * (1 - sa) - 2, height: 30, rx: 4, fill: C.ink }, svg);
-    const t1 = text(svg, 10, 60, `6 món chênh lớn: ${FMT.vndShort(a)} (${Math.round(sa * 100)}%)`, "val");
-    const t2 = text(svg, 10, 82, `Thịt, cá và trứng: ${FMT.vndShort(b)} (${100 - Math.round(sa * 100)}%)`, "val");
-    return { r1, r2, t1, t2 };
+    svg.setAttribute("viewBox", `0 0 ${W} ${top + items.length * rh + 4}`);
+    return { r1, r2, t1, t2, bars };
   }
 
   function chartWeeks(F) {
     const W = 440, H = 220, x0 = 46, x1 = 380, y0 = 190, y1 = 14, lo = 950000, hi = 1450000, weeks = F.basket_weeks_all;
     const sx = w => x0 + ((w - 1) / 7) * (x1 - x0), sy = v => y0 - ((v - lo) / (hi - lo)) * (y0 - y1);
-    const svg = chartSVG("ch-weeks", W, H + 16, "Biểu đồ đường: tiền giỏ hàng mỗi tuần ở ba kênh, tuần 1 đến tuần 8; app luôn cao nhất.");
+    const svg = chartSVG("ch-weeks", W, H + 16, "Biểu đồ đường: tiền giỏ hàng mỗi tuần ở ba kênh, từ tuần 1 đến tuần 8. App luôn cao nhất; điểm tuần 7 của app là ước tính, vẽ nét đứt.");
     [1000000, 1200000, 1400000].forEach(v => {
       el("line", { x1: x0, x2: x1, y1: sy(v), y2: sy(v), class: "grid" }, svg);
       text(svg, x0 - 6, sy(v) + 4, dec(v / 1e6, 1) + " tr", "muted", "end");
@@ -150,14 +240,23 @@
       lines.push(p);
       vals.forEach((v, i) => {
         if (v == null) return;
-        const c = el("circle", { cx: sx(i + 1), cy: sy(v), r: 4.5, fill: CH_COLOR[ch], stroke: ch === "App" ? C.st : "#FFF7E6", "stroke-width": 1.5 }, svg);
+        const c = el("circle", { cx: sx(i + 1), cy: sy(v), r: 4.5, fill: CH_COLOR[ch], stroke: ch === "App" ? C.st : "#FFF8E8", "stroke-width": 1.5 }, svg);
         el("title", {}, c).textContent = `${ch}, tuần ${i + 1}: ${FMT.vnd(v)}`;
         dots.push(c);
       });
       const lastI = vals.length - 1 - [...vals].reverse().findIndex(v => v != null);
       text(svg, sx(lastI + 1) + 10, sy(vals[lastI]) + 5, ch, "val");
     });
-    return { lines, dots };
+    // Week 7 on the app lacks a usable price of red tilapia: an estimate with the mean of weeks 6 and 8, drawn dashed
+    const est = F.weekly.app_week7_estimate_vnd, appv = F.weekly.basket_vnd.App, extra = [];
+    if (est && appv[5] != null && appv[7] != null && appv[6] == null) {
+      const d = `M${sx(6).toFixed(1)} ${sy(appv[5]).toFixed(1)} L${sx(7).toFixed(1)} ${sy(est).toFixed(1)} L${sx(8).toFixed(1)} ${sy(appv[7]).toFixed(1)}`;
+      extra.push(el("path", { d, fill: "none", stroke: C.app, "stroke-width": 2.6, "stroke-dasharray": "5 5", "stroke-linecap": "round" }, svg));
+      const c = el("circle", { cx: sx(7), cy: sy(est), r: 4.5, fill: "#FFF8E8", stroke: C.st, "stroke-width": 1.5 }, svg);
+      el("title", {}, c).textContent = `App, tuần 7: khoảng ${FMT.vnd(est)}, ước tính`;
+      extra.push(c, text(svg, sx(7), sy(est) - 10, "ước tính", "muted", "middle"));
+    }
+    return { lines, dots, extra };
   }
 
   function chartDist(F) {
@@ -174,7 +273,7 @@
       const y = 2 + i * rh, w = Math.abs(r.gap_pct) * sc, top = i === 0;
       text(svg, 10, y + 13, r.name, "lab");
       const bar = el("rect", { x: r.gap_pct >= 0 ? xz : xz - w, y: y + 3, width: w, height: rh - 7, rx: 3, fill: top ? C.cho : C.grey }, svg);
-      const t = text(svg, r.gap_pct >= 0 ? xz + w + 5 : xz - w - 5, y + 13, (r.gap_pct > 0 ? "+" : "") + dec(r.gap_pct, 1) + "%", top ? "val" : "lab", r.gap_pct >= 0 ? "start" : "end");
+      const t = text(svg, r.gap_pct >= 0 ? xz + w + 5 : xz - w - 5, y + 13, (r.gap_pct > 0 ? "+" : r.gap_pct < 0 ? "−" : "") + dec(Math.abs(r.gap_pct), 1) + "%", top ? "val" : "lab", r.gap_pct >= 0 ? "start" : "end");
       el("title", {}, bar).textContent = `${r.name}: ${dec(r.gap_pct, 1)}%`;
       return [bar, t, r.gap_pct];
     });
@@ -238,13 +337,14 @@
     /* cover */
     scene("s-cong", (tl, sec) => {
       tl.from($$(".frame-top .cl", sec), { y: -170, opacity: 0, stagger: .12, duration: 1.1, ease: "back.out(1.4)" }, 0)
-        .from($$(".frame-bottom .cl", sec), { y: 170, opacity: 0, stagger: .12, duration: 1.1, ease: "back.out(1.4)" }, 0)
-        .from($(".gate", sec), { scale: .82, opacity: 0, y: 50, transformOrigin: "50% 100%", duration: 1.3, ease: "power3.out" }, .25)
+        .from($(".village", sec), { y: 70, opacity: 0, duration: 1.3, ease: "power2.out" }, .1)
+        .from($(".cho-da", sec), { scale: .9, opacity: 0, y: 30, transformOrigin: "50% 100%", duration: 1.3, ease: "power3.out" }, .35)
         .from($$("h1 span", sec), { y: 70, opacity: 0, rotation: -8, stagger: .13, duration: .85, ease: "back.out(2)" }, .6)
         .from($$(".eyebrow, .cover-sub", sec), { y: 20, opacity: 0, stagger: .2, duration: .7 }, 1.1)
-        .from($(".kite-svg.kite-l", sec), { x: -320, y: 220, opacity: 0, duration: 1.8, ease: "power2.out" }, .4)
-        .from($(".kite-svg.kite-r", sec), { x: 320, y: 220, opacity: 0, duration: 1.8, ease: "power2.out" }, .5)
-        .from($(".scroll-hint", sec), { opacity: 0, y: 12, duration: .6 }, 1.7);
+        .from($(".trau", sec), { x: -240, opacity: 0, duration: 2.4, ease: "power2.out" }, .4)
+        .from($(".kite-l", sec), { x: 90, y: 300, rotation: 35, opacity: 0, duration: 2.4, ease: "power2.out" }, 1)
+        .from($(".kite-r", sec), { x: -60, y: 260, rotation: -30, opacity: 0, duration: 2.4, ease: "power2.out" }, 1.2)
+        .from($(".scroll-hint", sec), { opacity: 0, y: 12, duration: .6 }, 2);
     });
 
     /* An at UEH */
@@ -292,26 +392,26 @@
       const slot = $(".an-slot", sec), st = $(".student", slot), tags = $(".tags", sec), bars = chartBasket(F);
       const stops = [["Chợ", 170], ["Siêu thị", 495], ["App", 845]];
       const v = F.basket.vnd, pct = F.basket.pct_over_market;
-      tl.from($$(".shop", sec), { y: 90, opacity: 0, stagger: .2, duration: .8, ease: "back.out(1.4)" }, 0);
+      tl.from($$(".shop", sec), { y: 90, opacity: 0, stagger: .12, duration: .55, ease: "back.out(1.4)" }, 0);
       bars.forEach(([b, t]) => { gsap.set(b, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set(t, { opacity: 0 }); });
-      let at = .8, x = -80;
+      let at = .45, x = -80;
       stops.forEach(([ch, sx], i) => {
         const tg = el("g", { class: "ptag", transform: `translate(${sx} 0)` }, tags);
-        tg.innerHTML = `<line x1="0" y1="0" x2="0" y2="44" stroke="#FFF1C9" stroke-width="2"/>
-          <rect x="-98" y="44" width="196" height="74" rx="12" fill="#FFF7E6" stroke="${CH_COLOR[ch]}" stroke-width="4"/>
-          <circle cx="0" cy="54" r="5" fill="#2B2A6B"/>
+        tg.innerHTML = `<line x1="0" y1="0" x2="0" y2="44" stroke="#211B17" stroke-width="2"/>
+          <rect x="-98" y="44" width="196" height="74" rx="12" fill="#FFF8E8" stroke="${CH_COLOR[ch]}" stroke-width="4"/>
+          <circle cx="0" cy="54" r="5" fill="#211B17"/>
           <text x="0" y="86" text-anchor="middle" class="tag-price">0đ</text>
-          <text x="0" y="108" text-anchor="middle" class="tag-pct">${i ? "đắt hơn chợ " + FMT.pct1(pct[ch]) : "giá cả giỏ hàng"}</text>`;
-        const walkDur = Math.abs(sx - x) / 300;
+          <text x="0" y="108" text-anchor="middle" class="tag-pct">${i ? "đắt hơn chợ " + FMT.pct1(pct[ch]) : "tiền cả giỏ hàng"}</text>`;
+        const walkDur = Math.abs(sx - x) / 650;
         tl.call(walk(st, true), null, at)
           .fromTo(slot, { x }, { x: sx - 60, duration: walkDur, ease: "none" }, at)
           .call(walk(st, false), null, at + walkDur);
         at += walkDur;
-        if (ch === "App") tl.to($(".app-btn", sec), { scale: 1.15, transformOrigin: "50% 50%", yoyo: true, repeat: 3, duration: .18 }, at);
-        tl.from(tg, { y: -150, rotation: -12, transformOrigin: "50% 0%", duration: .9, ease: "elastic.out(1, .45)" }, at + .1);
-        countTo(tl, $(".tag-price", tg), v[ch], FMT.vndShort, at + .2, 1);
-        tl.to(bars[i][0], { scaleX: 1, duration: .8, ease: "power2.out" }, at + .2).to(bars[i][1], { opacity: 1, duration: .3 }, at + .9);
-        x = sx - 60; at += 1.3;
+        if (ch === "App") tl.to($(".app-btn", sec), { scale: 1.15, transformOrigin: "50% 50%", yoyo: true, repeat: 1, duration: .14 }, at);
+        tl.from(tg, { y: -150, rotation: -12, transformOrigin: "50% 0%", duration: .6, ease: "elastic.out(1, .5)" }, at + .05);
+        countTo(tl, $(".tag-price", tg), v[ch], FMT.vndShort, at + .1, .55);
+        tl.to(bars[i][0], { scaleX: 1, duration: .5, ease: "power2.out" }, at + .1).to(bars[i][1], { opacity: 1, duration: .25 }, at + .5);
+        x = sx - 60; at += .7;
       });
     });
 
@@ -319,13 +419,14 @@
     scene("s-phi", (tl, sec) => {
       const bike = $(".bike", sec), wheels = $$(".wheel", sec), parcel = $(".parcel", sec), coin = $(".fee-coin", sec), c = chartFee(F);
       const feeTag = el("g", { class: "fee-tag", transform: "translate(700 170)", opacity: 0 }, $("svg", sec));
-      feeTag.innerHTML = `<rect x="-120" y="-40" width="240" height="70" rx="14" fill="#FFF7E6" stroke="${C.grey}" stroke-width="4"/>
+      feeTag.innerHTML = `<rect x="-120" y="-40" width="240" height="70" rx="14" fill="#FFF8E8" stroke="${C.grey}" stroke-width="4"/>
         <text x="0" y="-6" text-anchor="middle" class="tag-pct">phí giao một đơn</text><text x="0" y="22" text-anchor="middle" class="tag-price">+0đ</text>`;
-      gsap.set([c.b1, c.b2, c.b3], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set([...c.bars, ...c.fees], { scaleX: 0, transformOrigin: "0% 50%" });
       gsap.set(wheels, { transformOrigin: "50% 50%" });
-      gsap.set([c.t1, c.t2, c.t3], { opacity: 0 });
+      gsap.set([...c.texts, c.note], { opacity: 0 });
       tl.from($(".house", sec), { y: 60, opacity: 0, duration: .8 }, 0)
         .fromTo(bike, { x: 1100 }, { x: 560, duration: 2, ease: "power2.out" }, .4)
+        .call(() => bike.classList.add("running"), null, .4).call(() => bike.classList.remove("running"), null, 2.3)
         .fromTo(wheels, { rotation: 0 }, { rotation: -900, duration: 2, ease: "power2.out" }, .4)
         .to(bike, { y: "-=6", yoyo: true, repeat: 5, duration: .15 }, .4)
         .fromTo(parcel, { x: 640, y: 300, opacity: 0 }, { opacity: 1, duration: .2 }, 2.4)
@@ -334,40 +435,109 @@
         .to(coin, { motionPath: { path: [{ x: 520, y: 140 }, { x: 640, y: 140 }], curviness: 1.2 }, duration: .9, ease: "power1.inOut" }, 3.6)
         .to(feeTag, { opacity: 1, duration: .3 }, 4.2)
         .to(coin, { opacity: 0, duration: .3 }, 4.4)
-        .to(c.b1, { scaleX: 1, duration: .7 }, 1).to(c.t1, { opacity: 1, duration: .3 }, 1.6)
-        .to(c.b2, { scaleX: 1, duration: .8 }, 2).to(c.b3, { scaleX: 1, duration: .5 }, 4.3).to([c.t2, c.t3], { opacity: 1, duration: .3 }, 4.8);
+        .to(c.bars, { scaleX: 1, stagger: .35, duration: .7 }, 1).to(c.texts.slice(0, 2), { opacity: 1, stagger: .35, duration: .3 }, 1.6)
+        .to(c.fees, { scaleX: 1, duration: .5 }, 4.3).to([c.texts[2], c.note], { opacity: 1, duration: .3 }, 4.8);
       countTo(tl, $(".tag-price", feeTag), F.fee.one_order_vnd, v => "+" + FMT.vndShort(v), 4.2, .8);
     });
 
     /* item by item */
     scene("s-mon", (tl, sec) => {
-      const svg = $("svg", sec), g = $(".sort-items", sec);
-      svg.insertBefore(g, svg.firstChild);
-      const large = F.groups["Large channel gap"].items, rows = chartItems(F);
-      rows.forEach(([b, t]) => { gsap.set(b, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set(t, { opacity: 0 }); });
-      let li = 0, si = 0;
-      const toks = ITEMS.map(([c, n], i) => {
-        const big = large.includes(n), k = big ? li++ : si++;
-        const tx = (big ? 150 : 670) + (k % 3) * 62 + (k >= 3 ? 30 : 0), ty = k < 3 ? 322 : 292;
-        const u = useItem(g, c, tx, ty, 62);
-        return { u, sx: 40 + i * 78, sy: 70 };
+      const rows = chartItems(F), G = F.groups, L = G["Large channel gap"].app_median_pct, Sm = G["Small channel gap"].app_median_pct;
+      const pole = $(".mon-pole", sec), bl = $(".bk-large", sec), bs = $(".bk-small", sec);
+      // the carrying pole tilts towards the basket of the large gap; the baskets hang straight down from its ends
+      const place = a => {
+        const r = a * Math.PI / 180, c = Math.cos(r) * 330, s = Math.sin(r) * 330;
+        pole.setAttribute("transform", `rotate(${a.toFixed(2)} 500 196)`);
+        bl.setAttribute("transform", `translate(${(500 - c).toFixed(1)} ${(196 - s).toFixed(1)})`);
+        bs.setAttribute("transform", `translate(${(500 + c).toFixed(1)} ${(196 + s).toFixed(1)})`);
+      };
+      const ang = { a: 0 };
+      place(0);
+      $(".bd-n", bl).textContent = "+" + L + "%";
+      $(".bd-n", bs).textContent = "+" + Sm + "%";
+      $(".mon-tabs [data-f='large']", sec).textContent = "Nhóm +" + L + "%";
+      $(".mon-tabs [data-f='small']", sec).textContent = "Nhóm +" + Sm + "%";
+      const slots = [[-40, 84], [40, 84], [-84, 106], [-28, 106], [28, 106], [84, 106]], icons = [];
+      [[bl, G["Large channel gap"].codes], [bs, G["Small channel gap"].codes]].forEach(([b, codes]) => {
+        const holder = $(".bk-items", b);
+        codes.forEach((c, i) => icons.push(useItem(holder, c, slots[i][0] - 27, slots[i][1], 54)));
       });
-      toks.forEach(({ u, sx, sy }, i) => tl.from(u, { x: sx, y: sy, duration: .9, ease: "power2.inOut" }, .9 + i * .12));
-      tl.from(toks.map(t => t.u), { opacity: 0, scale: .3, transformOrigin: "50% 50%", stagger: .05, duration: .4 }, .2);
-      rows.forEach(([b, t], i) => tl.to(b, { scaleX: 1, duration: .6, ease: "power2.out" }, 1 + i * .1).to(t, { opacity: 1, duration: .25 }, 1.4 + i * .1));
+
+      // the info box follows the choice of the reader
+      const info = $(".mon-info", sec), tabs = $$(".mon-tabs button", sec), byCode = c => F.app_by_item.find(r => r.code === c);
+      const top2 = F.app_by_item.filter(r => r.group === "Large channel gap").slice(0, 2);
+      const meat = [["SP06", "gà ta"], ["SP05", "thịt bò"], ["SP01", "thịt ba chỉ"]].map(([c, n]) => Object.assign({ n }, byCode(c)))
+        .sort((p, q) => p.super_pct - q.super_pct);
+      const meatApp = meat.map(r => r.app_pct);
+      const TXT = {
+        all: ["Hai nhóm món", `Nhóm chênh lớn gồm rau củ quả, đậu hũ và cá diêu hồng, qua app đắt hơn chợ trung vị ${L}%. Nhóm chênh nhỏ gồm thịt, cá thu, trứng và khoai tây, qua app chỉ đắt hơn trung vị ${Sm}%.`],
+        large: [`Nhóm chênh lớn, trung vị +${L}%`, `${top2[0].name} (+${top2[0].app_pct}%) và ${top2[1].name.toLowerCase()} (+${top2[1].app_pct}%) qua app `
+          + (top2[1].app_pct >= 85 ? "đắt gần gấp đôi giá chợ." : "đắt hơn chợ nhiều nhất.") + ` Riêng đậu hũ ở siêu thị cũng đắt hơn chợ ${F.supermarket.tofu_pct}%, gần bằng giá app.`],
+        small: [`Nhóm chênh nhỏ, trung vị +${Sm}%`, `Ở siêu thị, ${meat[0].n} (+${meat[0].super_pct}%), ${meat[1].n} (+${meat[1].super_pct}%) và ${meat[2].n} (+${meat[2].super_pct}%) gần bằng giá chợ. `
+          + `Qua app, ba loại thịt này chỉ đắt hơn chợ ${Math.min(...meatApp)}% đến ${Math.max(...meatApp)}%.`],
+      };
+      function setFocus(f, animate = true) {
+        sec.dataset.focus = f;
+        tabs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+        const fill = () => { info.dataset.f = f; $(".mi-head b", info).textContent = TXT[f][0]; $(".mi-text", info).textContent = TXT[f][1]; };
+        if (animate && !REDUCED) gsap.timeline().to(info, { opacity: 0, y: 6, duration: .14, onComplete: fill }).to(info, { opacity: 1, y: 0, duration: .26 });
+        else fill();
+      }
+      setFocus("all", false);
+      tabs.forEach(b => b.addEventListener("click", () => setFocus(b.dataset.f)));
+      const toggle = f => () => setFocus(sec.dataset.focus === f ? "all" : f);
+      [[bl, "large"], [bs, "small"]].forEach(([b, f]) => {
+        b.addEventListener("click", toggle(f));
+        b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); toggle(f)(); } });
+      });
+      $$(".grp-head", sec).forEach(h => h.addEventListener("click", toggle(h.dataset.f)));
+
+      rows.forEach(r => { gsap.set(r.line, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set([r.ds, r.da], { scale: 0, transformOrigin: "50% 50%" }); gsap.set([r.t, ...r.labs], { opacity: 0 }); });
+      tl.from([pole, bl, bs], { opacity: 0, duration: .5, clearProps: "opacity" }, 0)
+        .from(icons, { y: "-=240", opacity: 0, stagger: .08, duration: .6, ease: "bounce.out" }, .3)
+        .fromTo(ang, { a: 0 }, { a: -8, duration: 1.6, ease: "elastic.out(1, .45)", onUpdate: () => place(ang.a) }, 1.4)
+        .from($$(".bd", sec), { scale: 0, transformOrigin: "50% 50%", stagger: .2, duration: .5, ease: "back.out(2)" }, 1.5)
+        .from([$(".mon-ui", sec), info], { y: 14, opacity: 0, stagger: .15, duration: .5 }, 1.8);
+      rows.forEach((r, i) => tl.to(r.line, { scaleX: 1, duration: .5, ease: "power2.out" }, 1 + i * .08).to([r.ds, r.da], { scale: 1, duration: .3, ease: "back.out(3)" }, 1.3 + i * .08)
+        .to([r.t, ...r.labs], { opacity: 1, duration: .25 }, 1.45 + i * .08));
+    });
+
+    /* what the basket is made of: a hanging balance */
+    scene("s-cocau", (tl, sec) => {
+      tl.timeScale(1.5);
+      const beam = $(".bal-beam", sec), pl = $(".pan-l", sec), pr = $(".pan-r", sec), parts = chartStructure(F), st = F.structure.by_channel["Chợ"];
+      const place = a => {
+        const r = a * Math.PI / 180, c = Math.cos(r) * 260, s = Math.sin(r) * 260;
+        beam.setAttribute("transform", `rotate(${a.toFixed(2)} 500 120)`);
+        pl.setAttribute("transform", `translate(${(500 - c).toFixed(1)} ${(120 - s).toFixed(1)})`);
+        pr.setAttribute("transform", `translate(${(500 + c).toFixed(1)} ${(120 + s).toFixed(1)})`);
+      };
+      const ang = { a: 0 };
+      place(0);
+      parts.forEach(([r, t]) => { if (r) gsap.set(r, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set(t, { opacity: 0 }); });
+      tl.from($(".bal-post", sec), { y: 60, opacity: 0, duration: .7, ease: "back.out(1.4)" }, 0)
+        .from([beam, pl, pr], { opacity: 0, duration: .5 }, .3)
+        .from($$(".pan-l .pi", sec), { y: -260, opacity: 0, stagger: .12, duration: .6, ease: "bounce.out" }, .7)
+        .from($$(".pan-r .pi", sec), { y: -260, opacity: 0, stagger: .12, duration: .6, ease: "bounce.out" }, .8)
+        .fromTo(ang, { a: 0 }, { a: -10, duration: 1.6, ease: "elastic.out(1, .4)", onUpdate: () => place(ang.a) }, 1.8);
+      countTo(tl, $(".pct-l", sec), st.protein_pct, FMT.pct0, 1.8, 1.3);
+      countTo(tl, $(".pct-r", sec), st.veg_pct, FMT.pct0, 1.8, 1.3);
+      parts.forEach(([r, t], i) => { if (r) tl.to(r, { scaleX: 1, duration: .45 }, .9 + i * .1); tl.to(t, { opacity: 1, duration: .25 }, 1.2 + i * .1); });
     });
 
     /* percent and money */
     scene("s-tien", (tl, sec) => {
+      tl.timeScale(1.5);
       const g = $(".coins", sec), N = 24, share = F.saving.large_group_vnd / F.saving.app_minus_market_vnd, nA = Math.round(N * share);
       const coins = [];
       for (let i = 0; i < N; i++) {
         const c = el("g", { class: "scoin" }, g);
-        c.innerHTML = `<rect x="-44" y="0" width="88" height="12" fill="#C9973F"/><ellipse cx="0" cy="12" rx="44" ry="11" fill="#B8862E"/><ellipse cx="0" cy="0" rx="44" ry="11" fill="url(#gGold)" stroke="#B8862E" stroke-width="2"/><rect x="-6" y="-4" width="12" height="8" fill="#2B2A6B"/>`;
+        c.innerHTML = `<rect x="-44" y="0" width="88" height="12" fill="#C9973F"/><ellipse cx="0" cy="12" rx="44" ry="11" fill="#B8862E"/><ellipse cx="0" cy="0" rx="44" ry="11" fill="url(#gGold)" stroke="#B8862E" stroke-width="2"/><rect x="-6" y="-4" width="12" height="8" fill="#211B17"/>`;
         coins.push(c);
       }
       const s = chartSplit(F), pa = $(".pile-a", sec), pb = $(".pile-b", sec);
       gsap.set([s.r1, s.r2], { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set([s.t1, s.t2], { opacity: 0 });
+      s.bars.forEach(([b, t]) => { gsap.set(b, { scaleX: 0, transformOrigin: "0% 50%" }); gsap.set(t, { opacity: 0 }); });
       coins.forEach((c, i) => {
         tl.fromTo(c, { x: 500, y: -60, opacity: 0 }, { x: 500, y: 470 - i * 13, opacity: 1, duration: .35, ease: "bounce.out" }, .4 + i * .06);
       });
@@ -378,6 +548,7 @@
       countTo(tl, pa, F.saving.large_group_vnd, FMT.vndShort, 3.2, 1);
       countTo(tl, pb, F.saving.app_minus_market_vnd - F.saving.large_group_vnd, FMT.vndShort, 3.2, 1);
       tl.to(s.r1, { scaleX: 1, duration: .7 }, 3.3).to(s.r2, { scaleX: 1, duration: .7 }, 3.6).to([s.t1, s.t2], { opacity: 1, stagger: .2, duration: .3 }, 4);
+      s.bars.forEach(([b, t], i) => tl.to(b, { scaleX: 1, duration: .4 }, 4.3 + i * .07).to(t, { opacity: 1, duration: .2 }, 4.5 + i * .07));
     });
 
     /* eight weeks */
@@ -385,6 +556,7 @@
       const page = $(".cal-page", sec), pageNum = $(".cal-page .cal-num", sec), under = $(".calendar > .cal-num", sec), c = chartWeeks(F);
       c.lines.forEach(p => { const L = p.getTotalLength() || 600; gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
       gsap.set(c.dots, { scale: 0, transformOrigin: "50% 50%" });
+      gsap.set(c.extra, { opacity: 0 });
       tl.from($(".calendar", sec), { y: 80, opacity: 0, duration: .7, ease: "back.out(1.5)" }, 0);
       for (let w = 1; w < 8; w++) {
         const at = .7 + (w - 1) * .42;
@@ -393,7 +565,7 @@
       }
       tl.call(() => { pageNum.textContent = 8; under.textContent = 8; gsap.set(page, { scaleY: 1, opacity: 1 }); }, null, 3.7);
       c.lines.forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 2.6, ease: "none" }, .8 + i * .15));
-      tl.to(c.dots, { scale: 1, stagger: .05, duration: .25, ease: "back.out(3)" }, .9);
+      tl.to(c.dots, { scale: 1, stagger: .05, duration: .25, ease: "back.out(3)" }, .9).to(c.extra, { opacity: 1, duration: .5 }, 3.4);
     });
 
     /* two districts */
@@ -416,7 +588,7 @@
       const ticks = $(".ticks", sec);
       for (let i = 0; i <= 12; i++) {
         const a = -120 + i * 20;
-        el("line", { x1: 0, y1: -134, x2: 0, y2: i % 3 ? -120 : -110, stroke: "#2B2A6B", "stroke-width": i % 3 ? 2 : 4, transform: `rotate(${a})` }, ticks);
+        el("line", { x1: 0, y1: -134, x2: 0, y2: i % 3 ? -120 : -110, stroke: "#211B17", "stroke-width": i % 3 ? 2 : 4, transform: `rotate(${a})` }, ticks);
       }
       const needle = $(".needle", sec), rows = chartCPI(F);
       gsap.set(needle, { transformOrigin: "50% 90.91%" });             // the pivot is the centre of the dial
@@ -432,7 +604,7 @@
     /* 2D and 3D */
     scene("s-thu", (tl, sec) => {
       $$(".wticks", sec).forEach(g => {
-        for (let i = 0; i < 12; i++) el("line", { x1: 0, y1: -126, x2: 0, y2: i % 3 ? -114 : -104, stroke: "#2B2A6B", "stroke-width": i % 3 ? 2 : 4, transform: `rotate(${i * 30})` }, g);
+        for (let i = 0; i < 12; i++) el("line", { x1: 0, y1: -126, x2: 0, y2: i % 3 ? -114 : -104, stroke: "#211B17", "stroke-width": i % 3 ? 2 : 4, transform: `rotate(${i * 30})` }, g);
       });
       const t2 = F.test.median_s["2D"], t3 = F.test.median_s["3D"], full = 30, k = .14;   // one turn = 30 seconds
       [[".w2d", t2], [".w3d", t3]].forEach(([w, secs]) => {
@@ -457,15 +629,103 @@
         .from($(".limits", sec), { opacity: 0, y: 16, duration: .6 }, 2.1);
     });
 
+    /* the conclusion: An's dinner */
+    scene("s-ketluan", (tl, sec) => {
+      const slot = $(".an-slot", sec), st = $(".student", slot);
+      tl.from($(".room", sec), { y: 40, opacity: 0, duration: .8 }, 0)
+        .from($(".scroll-paper", sec), { scaleY: 0, transformOrigin: "50% 0%", duration: 1, ease: "power2.out" }, .4)
+        .from($(".dinner", sec), { y: 50, opacity: 0, duration: .8, ease: "back.out(1.5)" }, .8)
+        .call(walk(st, true), null, 1)
+        .fromTo(slot, { x: 1080 }, { x: +slot.dataset.x, duration: 1.6, ease: "none" }, 1)
+        .call(() => { st.classList.remove("walking"); st.classList.remove("waving"); void st.offsetWidth; st.classList.add("waving"); }, null, 2.6)
+        .from($(".motto", sec), { y: 20, opacity: 0, duration: .8, ease: "power2.out" }, 2.2);
+    });
+
     /* your turn: the basket explorer of M9 (chon.js) */
     scene("s-chon", (tl, sec) => window.P10Chon.build(tl, sec, F, B, REDUCED));
 
     /* end */
     scene("s-ket", (tl, sec) => {
       tl.from($$(".frame-top .cl", sec), { y: -170, opacity: 0, stagger: .1, duration: 1 }, 0)
-        .from($$(".frame-bottom .cl", sec), { y: 170, opacity: 0, stagger: .1, duration: 1 }, 0)
+        .from($(".village", sec), { y: 70, opacity: 0, duration: 1.1, ease: "power2.out" }, 0)
         .from($(".end-card", sec), { scale: .85, opacity: 0, duration: .9, ease: "back.out(1.6)" }, .4);
       $(".restart", sec).addEventListener("click", () => window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }));
+    });
+  }
+
+  /* ---------------------------------------------------------------- the market under the banyan stands on the fields */
+  // The drawing grows to fill the room between the subtitle and the fields of the village, and its yard sits on the line
+  // of the fields. The village drawing is cut to its height, so that line is always 148/300 of its height above its bottom.
+  function placeMarket() {
+    const sec = document.getElementById("s-cong"), m = sec && $(".cho-da", sec), sub = sec && $(".cover-sub", sec), vil = sec && $(".village", sec);
+    if (!m || !sub || !vil) return;
+    function fit() {
+      const moved = [m, sub, vil], kept = moved.map(e => e.style.transform);
+      moved.forEach(e => { e.style.transform = "none"; });
+      const S = sec.getBoundingClientRect(), t = sub.getBoundingClientRect(), v = vil.getBoundingClientRect();
+      moved.forEach((e, i) => { e.style.transform = kept[i]; });
+      const horizon = v.bottom - v.height * 148 / 300 - S.top;
+      const room = horizon - (t.bottom - S.top) - 12;
+      const w = Math.max(90, Math.min(S.width * .94, 660, room * 600 / 392));
+      Object.assign(m.style, { width: w + "px", height: (w * 400 / 600) + "px", left: (S.width - w) / 2 + "px", right: "auto", bottom: "auto",
+                               margin: "0", top: (horizon + 3 - w * 392 / 600) + "px" });
+    }
+    fit();
+    window.addEventListener("resize", () => requestAnimationFrame(fit));
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
+
+  /* ---------------------------------------------------------------- the kite strings of the cover follow the kites */
+
+  function kiteStrings() {
+    const sec = document.getElementById("s-cong"), svg = sec && $(".strings", sec);
+    if (!svg) return;
+    const lines = [$(".str-l", svg), $(".str-r", svg)];
+    const ends = [[".kite-l", ".kite-l .bridle", ".trau .hand"], [".kite-r", ".kite-r .bridle", null]];
+    let on = false;
+    function draw() {
+      const R = sec.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
+      ends.forEach(([kite, bridle, hand], i) => {
+        const a = $(bridle, sec).getBoundingClientRect();
+        const x2 = a.left + a.width / 2 - R.left, y2 = a.top + a.height / 2 - R.top;
+        let x1 = R.width * .985, y1 = R.height * .8;          // the second string goes down behind the bamboo on the right
+        if (hand) { const b = $(hand, sec).getBoundingClientRect(); x1 = b.left + b.width / 2 - R.left; y1 = b.top + b.height / 2 - R.top; }
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        lines[i].setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2 + len * .05).toFixed(1)} ${((y1 + y2) / 2 + len * .1).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        lines[i].style.opacity = getComputedStyle($(kite, sec)).opacity * (i ? .75 : .9);
+      });
+      if (on) requestAnimationFrame(draw);
+    }
+    new IntersectionObserver(es => {
+      const v = es[0].isIntersecting;
+      if (v && !on) { on = !REDUCED; requestAnimationFrame(draw); } else if (!v) on = false;
+    }).observe(sec);
+    window.addEventListener("resize", () => requestAnimationFrame(draw));
+    draw();
+  }
+
+  /* ---------------------------------------------------------------- moving between scenes */
+  // A scene rises in when the reader scrolls down to it and drops in when the reader scrolls back up to it; the scene that
+  // leaves drifts the other way and fades, and the kite of the route bar sways.
+  function sceneTransitions() {
+    if (REDUCED) return;
+    const marker = $(".route-an");
+    if (marker) gsap.set(marker, { xPercent: -50, x: 0 });
+    $$(".scene:not(.cover)").forEach(sec => {
+      const stage = $(".stage", sec), card = $(".card", sec);
+      const enter = dir => {
+        if (stage) gsap.fromTo(stage, { y: 70 * dir, opacity: .15, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .9, ease: "power3.out", overwrite: "auto" });
+        if (card) gsap.fromTo(card, { y: 50 * dir, rotation: 1.4 * dir }, { y: 0, rotation: 0, duration: .9, ease: "power3.out", overwrite: "auto" });
+        if (marker) gsap.fromTo(marker, { rotation: -22 * dir }, { rotation: 0, duration: 1.1, ease: "elastic.out(1, .35)" });
+      };
+      const leave = dir => {
+        if (stage) gsap.to(stage, { y: -50 * dir, opacity: .25, scale: .97, duration: .7, ease: "power2.in", overwrite: "auto" });
+        if (card) gsap.to(card, { y: -36 * dir, rotation: -1 * dir, duration: .7, ease: "power2.in", overwrite: "auto" });
+      };
+      ScrollTrigger.create({ trigger: sec, start: "top 70%", end: "bottom 30%",
+        onEnter: () => enter(1), onEnterBack: () => enter(-1), onLeave: () => leave(1), onLeaveBack: () => leave(-1) });
     });
   }
 
@@ -474,9 +734,16 @@
   function ambient() {
     if (REDUCED) return;
     $$(".cl").forEach((c, i) => gsap.to(c, { x: (i % 2 ? "+=" : "-=") + 16, duration: 4 + (i % 4), yoyo: true, repeat: -1, ease: "sine.inOut" }));
-    gsap.to(".kite-svg.kite-l", { rotation: -6, y: -16, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".kite-svg.kite-r", { rotation: 22, y: -12, duration: 3, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(".gate-glow", { opacity: .86, duration: 2.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    // the boy pulls the string twice, the kite climbs with each pull and drifts back down in the wind
+    gsap.timeline({ repeat: -1, repeatDelay: .6 })
+      .to(".trau-arm", { rotation: 15, svgOrigin: "146 63", duration: .22, ease: "power2.in" }, 0)
+      .to(".kite-l .kite-body", { y: -34, x: 8, rotation: -10, transformOrigin: "50% 50%", duration: .8, ease: "power2.out" }, .15)
+      .to(".trau-arm", { rotation: -3, svgOrigin: "146 63", duration: .8, ease: "sine.inOut" }, .3)
+      .to(".trau-arm", { rotation: 13, svgOrigin: "146 63", duration: .2, ease: "power2.in" }, 1.5)
+      .to(".kite-l .kite-body", { y: -62, x: 20, rotation: 6, transformOrigin: "50% 50%", duration: .9, ease: "power2.out" }, 1.62)
+      .to(".trau-arm", { rotation: 0, svgOrigin: "146 63", duration: .9, ease: "sine.inOut" }, 1.8)
+      .to(".kite-l .kite-body", { y: 0, x: 0, rotation: 0, transformOrigin: "50% 50%", duration: 2.6, ease: "sine.inOut" }, 2.8);
+    gsap.to(".kite-r .kite-body", { rotation: 8, x: -8, y: -12, transformOrigin: "50% 50%", duration: 3.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
     gsap.to(".qmark", { y: -8, duration: .9, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
 
@@ -541,10 +808,14 @@
       if (v != null) n.textContent = (FMT[n.dataset.fmt] || String)(v);
     });
     const css = document.createElement("style");
-    css.textContent = ".tag-price{font:800 26px 'Playfair Display',Georgia,serif;fill:#26235F}.tag-pct{font:600 14px 'Be Vietnam Pro',sans-serif;fill:#B85C38}";
+    css.textContent = ".tag-price{font:800 26px 'Lora',Georgia,serif;fill:#211B17}.tag-pct{font:600 14px 'Lora',Georgia,serif;fill:#B85C38}";
     document.head.appendChild(css);
     build(F, B);
     ambient();
+    kiteStrings();
+    placeMarket();
+    sceneTransitions();
+    if (window.P10Sound && window.P10Sound.zones) window.P10Sound.zones(["#s-cong", "#s-ket"]);
     navigation();
     if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
     // the welcome of the test mode (test.js) covers the cover scene; play the cover again when the reader closes it

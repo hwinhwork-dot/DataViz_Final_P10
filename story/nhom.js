@@ -97,7 +97,7 @@
     $("#rows").innerHTML = n ? `<table><tr><th>Lúc gửi</th><th>Người đánh giá</th><th class="num">Điểm</th><th>Khó hiểu nhất</th><th>Nên sửa</th><th>Thích nhất</th><th class="num">Thử</th><th></th></tr>` +
       DATA.map(d => {
         const r = Object.values(d.ratings || {}).filter(v => v != null), done = (d.tasks || []).filter(t => !t.skipped);
-        return `<tr><td>${when(d.received_at)}</td><td><span class="tagr">${ROLE[d.role] || d.role}</span><br><small>${BUY[d.buys_at] || ""} · ${esc(d.screen)}</small></td>` +
+        return `<tr><td>${when(d.received_at)}</td><td><span class="tagr">${ROLE[d.role] || d.role}</span><br><small>${BUY[d.buys_at] || ""}, ${esc(d.screen)}</small></td>` +
           `<td class="num">${r.length ? dec(mean(r)) : ""}</td><td>${esc(SCENE[d.hard_part] || "")}${d.hard_text ? "<br><small>" + esc(d.hard_text) + "</small>" : ""}</td>` +
           `<td>${esc(d.fix)}</td><td>${esc(d.like)}</td><td class="num">${d.mode === "test" ? `${done.filter(t => t.correct).length}/${(d.tasks || []).length} đúng` : "xem"}` +
           `${d.minutes_total != null ? "<br><small>" + dec(d.minutes_total) + " phút</small>" : ""}</td><td><button type="button" class="del" data-id="${esc(d.id)}">Xoá</button></td></tr>`;

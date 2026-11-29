@@ -19,20 +19,21 @@ window.P10Review = (() => {
   ];
   const LEVEL = ["Hoàn toàn không đồng ý", "Không đồng ý", "Bình thường", "Đồng ý", "Rất đồng ý"];
   const ICON = {
-    pot: `<path d="M10 30 H54 V44 Q54 54 44 54 H20 Q10 54 10 44 Z" fill="#B9A8F2" stroke="#26235F" stroke-width="3"/><path d="M5 30 H59" stroke="#26235F" stroke-width="3.5" stroke-linecap="round"/><path d="M25 22 c-5 -6 5 -10 0 -16 M39 22 c-5 -6 5 -10 0 -16" fill="none" stroke="#F36FA9" stroke-width="3" stroke-linecap="round"/>`,
-    phone: `<rect x="20" y="6" width="24" height="52" rx="6" fill="#9BBDD6" stroke="#26235F" stroke-width="3"/><rect x="25" y="14" width="14" height="30" rx="2" fill="#FFF7E6"/><circle cx="32" cy="51" r="2.5" fill="#26235F"/><path d="M27 22 h10 M27 28 h10 M27 34 h7" stroke="#F36FA9" stroke-width="2.5" stroke-linecap="round"/>`,
-    team: `<circle cx="20" cy="26" r="9" fill="#FFD3B0" stroke="#26235F" stroke-width="3"/><circle cx="44" cy="26" r="9" fill="#FFD3B0" stroke="#26235F" stroke-width="3"/><circle cx="32" cy="20" r="10" fill="#FFD3B0" stroke="#26235F" stroke-width="3"/><path d="M8 54 Q8 38 20 38 Q32 38 32 54 Z M32 54 Q32 38 44 38 Q56 38 56 54 Z" fill="#8FE3D6" stroke="#26235F" stroke-width="3"/>`,
-    other: `<path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="#FFE3A3" stroke="#26235F" stroke-width="3" stroke-linejoin="round"/>`,
-    cho: `<path d="M6 22 H58 V14 H6 Z" fill="#F36FA9"/><path d="M12 14 v8 M24 14 v8 M36 14 v8 M48 14 v8" stroke="#FFF1C9" stroke-width="5"/><rect x="10" y="22" width="44" height="32" rx="3" fill="#B85C38" stroke="#26235F" stroke-width="3"/><circle cx="24" cy="38" r="6" fill="#F0503C"/><circle cx="40" cy="38" r="6" fill="#7DD3C4"/>`,
-    st: `<rect x="8" y="16" width="48" height="40" rx="3" fill="#1F3D55" stroke="#26235F" stroke-width="3"/><rect x="12" y="8" width="40" height="10" rx="3" fill="#FFE3A3" stroke="#26235F" stroke-width="2.5"/><rect x="24" y="34" width="16" height="22" fill="#9CCBF5"/><rect x="14" y="24" width="10" height="7" fill="#FFE3A3"/><rect x="40" y="24" width="10" height="7" fill="#FFE3A3"/>`,
-    app: `<rect x="18" y="4" width="28" height="56" rx="7" fill="#26235F"/><rect x="22" y="10" width="20" height="40" rx="3" fill="#9BBDD6"/><path d="M26 24 h3 l2 9 h8 l2 -6 h-12" fill="none" stroke="#26235F" stroke-width="2.2" stroke-linejoin="round"/>`,
-    many: `<circle cx="20" cy="22" r="10" fill="#F36FA9" stroke="#26235F" stroke-width="3"/><circle cx="44" cy="22" r="10" fill="#9BBDD6" stroke="#26235F" stroke-width="3"/><circle cx="32" cy="44" r="10" fill="#B85C38" stroke="#26235F" stroke-width="3"/>`,
+    pot: `<path d="M10 30 H54 V44 Q54 54 44 54 H20 Q10 54 10 44 Z" fill="#E8CB98" stroke="#211B17" stroke-width="3"/><path d="M5 30 H59" stroke="#211B17" stroke-width="3.5" stroke-linecap="round"/><path d="M25 22 c-5 -6 5 -10 0 -16 M39 22 c-5 -6 5 -10 0 -16" fill="none" stroke="#C3352B" stroke-width="3" stroke-linecap="round"/>`,
+    phone: `<rect x="20" y="6" width="24" height="52" rx="6" fill="#9BBDD6" stroke="#211B17" stroke-width="3"/><rect x="25" y="14" width="14" height="30" rx="2" fill="#FFF8E8"/><circle cx="32" cy="51" r="2.5" fill="#211B17"/><path d="M27 22 h10 M27 28 h10 M27 34 h7" stroke="#C3352B" stroke-width="2.5" stroke-linecap="round"/>`,
+    team: `<circle cx="20" cy="26" r="9" fill="#FFD3B0" stroke="#211B17" stroke-width="3"/><circle cx="44" cy="26" r="9" fill="#FFD3B0" stroke="#211B17" stroke-width="3"/><circle cx="32" cy="20" r="10" fill="#FFD3B0" stroke="#211B17" stroke-width="3"/><path d="M8 54 Q8 38 20 38 Q32 38 32 54 Z M32 54 Q32 38 44 38 Q56 38 56 54 Z" fill="#8DBE7C" stroke="#211B17" stroke-width="3"/>`,
+    other: `<path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="#E8B03A" stroke="#211B17" stroke-width="3" stroke-linejoin="round"/>`,
+    cho: `<path d="M6 22 H58 V14 H6 Z" fill="#C3352B"/><path d="M12 14 v8 M24 14 v8 M36 14 v8 M48 14 v8" stroke="#211B17" stroke-width="5"/><rect x="10" y="22" width="44" height="32" rx="3" fill="#B85C38" stroke="#211B17" stroke-width="3"/><circle cx="24" cy="38" r="6" fill="#F0503C"/><circle cx="40" cy="38" r="6" fill="#3E7B4F"/>`,
+    st: `<rect x="8" y="16" width="48" height="40" rx="3" fill="#1F3D55" stroke="#211B17" stroke-width="3"/><rect x="12" y="8" width="40" height="10" rx="3" fill="#E8B03A" stroke="#211B17" stroke-width="2.5"/><rect x="24" y="34" width="16" height="22" fill="#9DBBD8"/><rect x="14" y="24" width="10" height="7" fill="#E8B03A"/><rect x="40" y="24" width="10" height="7" fill="#E8B03A"/>`,
+    app: `<rect x="18" y="4" width="28" height="56" rx="7" fill="#211B17"/><rect x="22" y="10" width="20" height="40" rx="3" fill="#9BBDD6"/><path d="M26 24 h3 l2 9 h8 l2 -6 h-12" fill="none" stroke="#211B17" stroke-width="2.2" stroke-linejoin="round"/>`,
+    many: `<circle cx="20" cy="22" r="10" fill="#C3352B" stroke="#211B17" stroke-width="3"/><circle cx="44" cy="22" r="10" fill="#9BBDD6" stroke="#211B17" stroke-width="3"/><circle cx="32" cy="44" r="10" fill="#B85C38" stroke="#211B17" stroke-width="3"/>`,
   };
   const svgIcon = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[k]}</svg>`;
   const ROLES = [["sv-nau", "Sinh viên tự nấu ăn", "pot"], ["sv-it-nau", "Sinh viên, ít khi tự nấu", "phone"], ["nhom-khac", "Thành viên nhóm khác (peer review)", "team"], ["khac", "Khác", "other"]];
   const BUYS = [["cho", "Chợ", "cho"], ["sieu-thi", "Siêu thị", "st"], ["app", "App giao hàng", "app"], ["nhieu-noi", "Nhiều nơi", "many"]];
-  const SCENES = [["khong", "Không có phần nào"], ["s-cong", "Mở đầu"], ["s-an", "An, sinh viên UEH"], ["s-gio", "Giỏ hàng 12 món"], ["s-mua", "Ba nơi mua"], ["s-phi", "Phí giao hàng"],
-    ["s-mon", "Từng món"], ["s-tien", "Phần trăm và tiền"], ["s-tuan", "8 tuần"], ["s-quan", "Hai quận"], ["s-cpi", "So với CPI"], ["s-thu", "Thử 2D và 3D"], ["s-goiy", "Gợi ý cho An"], ["s-chon", "Đi chợ cùng An"]];
+  const SCENES = [["khong", "Không có phần nào"], ["s-cong", "Mở đầu"], ["s-an", "Câu chuyện của An"], ["s-gio", "Dữ liệu"], ["s-mua", "Ba nơi mua"], ["s-phi", "Phí giao hàng"],
+    ["s-tuan", "Theo thời gian"], ["s-quan", "Theo địa bàn"], ["s-cpi", "So với CPI"], ["s-mon", "Hai nhóm món"], ["s-cocau", "Cơ cấu giỏ hàng"], ["s-tien", "Phần trăm và tiền"],
+    ["s-thu", "Thử 2D và 3D"], ["s-goiy", "Gợi ý cho An"], ["s-ketluan", "Kết luận"], ["s-chon", "Đi chợ cùng An"]];
   const PEER = [["titles", "Mỗi biểu đồ có tiêu đề nêu kết luận kèm con số"], ["colours", "Màu sắc thống nhất, chỉ tô màu điều cần nhấn"], ["sources", "Có ghi nguồn dữ liệu và giới hạn của dữ liệu"],
     ["honest", "Không có biểu đồ gây hiểu lầm, như trục bị cắt hay 3D không cần thiết"], ["tool", "Công cụ trả lời được một câu hỏi thật của người dùng"], ["story", "Câu chuyện có mở đầu, phần chính và kết luận rõ ràng"]];
 
@@ -79,7 +80,7 @@ window.P10Review = (() => {
   function render(key) {
     if (key === "intro") {
       const c = card(`<div class="rvx-hero rvx-anim"><svg viewBox="-70 -200 140 210" aria-hidden="true">${P.student("waving")}</svg>
-        <div><p class="tag">Bước cuối · Đánh giá</p><h2>Bạn thấy trang của nhóm em thế nào?</h2></div></div>
+        <div><p class="tag">Bước cuối: đánh giá</p><h2>Bạn thấy trang của nhóm em thế nào?</h2></div></div>
         <p class="rvx-anim">Phiếu có ${steps().length - 2} câu ngắn, mất khoảng hai phút. Nhóm em không hỏi tên bạn. Câu trả lời chỉ nhóm em xem được và chỉ dùng để sửa trang cho bản cuối của đồ án.</p>
         <div class="rvx-row rvx-anim"><button type="button" class="cta big" data-next>Bắt đầu</button></div>`);
       $("[data-next]", c).addEventListener("click", next);
@@ -99,7 +100,7 @@ window.P10Review = (() => {
     }
     if (key.startsWith("rate:")) {
       const k = key.slice(5), q = RATE.find(r => r[0] === k)[1], cur = A.ratings[k] || 0;
-      const c = card(`<p class="tag rvx-anim">Chấm điểm · thắp lồng đèn</p><p class="rvx-q rvx-anim">${q}</p>
+      const c = card(`<p class="tag rvx-anim">Chấm điểm bằng cách thắp đèn</p><p class="rvx-q rvx-anim">${q}</p>
         <div class="rvx-lanterns rvx-anim" role="radiogroup" aria-label="${q}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rvx-lt${n <= cur ? " lit" : ""}" role="radio" aria-checked="${n === cur}" aria-label="${n} trên 5, ${LEVEL[n - 1]}" data-n="${n}"><svg viewBox="0 0 60 110" aria-hidden="true"><use href="#lantern"/></svg><span>${n}</span></button>`).join("")}</div>
         <div class="rvx-scale rvx-anim"><span>Không đồng ý</span><span>Rất đồng ý</span></div><p class="rvx-mood" aria-live="polite">${cur ? LEVEL[cur - 1] : "Bấm vào một lồng đèn"}</p>`);
       const lts = $$(".rvx-lt", c), mood = $(".rvx-mood", c);

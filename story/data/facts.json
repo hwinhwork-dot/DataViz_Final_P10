@@ -1,7 +1,7 @@
 {
  "design": {
   "prices": 576,
-  "usable": 558,
+  "usable": 568,
   "items": 12,
   "channels": 3,
   "districts": 2,
@@ -21,255 +21,259 @@
    1,
    2,
    3,
+   4,
    5,
-   7,
+   6,
    8
   ],
   "vnd": {
-   "Chợ": 1050381,
-   "Siêu thị": 1185730,
-   "App": 1328135
+   "Chợ": 1034269,
+   "Siêu thị": 1178204,
+   "App": 1336506
   },
   "pct_over_market": {
    "Chợ": 0.0,
-   "Siêu thị": 12.9,
-   "App": 26.4
+   "Siêu thị": 13.9,
+   "App": 29.2
   },
   "items": {
    "Chợ": [
     {
      "name": "Thịt heo ba chỉ",
-     "vnd": 167000
+     "vnd": 162286
     },
     {
      "name": "Rau muống",
-     "vnd": 22056
+     "vnd": 24048
     },
     {
      "name": "Cá thu",
-     "vnd": 255833
+     "vnd": 244643
     },
     {
      "name": "Cà chua",
-     "vnd": 28583
+     "vnd": 30829
     },
     {
      "name": "Thịt bò",
-     "vnd": 265667
+     "vnd": 263071
     },
     {
      "name": "Gà ta",
-     "vnd": 123500
+     "vnd": 116857
     },
     {
      "name": "Dưa hấu",
-     "vnd": 14708
+     "vnd": 16107
     },
     {
      "name": "Hành tây",
-     "vnd": 24083
+     "vnd": 21593
     },
     {
      "name": "Khoai tây Đà Lạt",
-     "vnd": 32117
+     "vnd": 33764
     },
     {
      "name": "Đậu hũ trắng",
-     "vnd": 30833
+     "vnd": 29643
     },
     {
      "name": "Trứng gà",
-     "vnd": 22750
+     "vnd": 23143
     },
     {
      "name": "Cá diêu hồng",
-     "vnd": 63250
+     "vnd": 68286
     }
    ],
    "Siêu thị": [
     {
      "name": "Thịt heo ba chỉ",
-     "vnd": 179525
+     "vnd": 172179
     },
     {
      "name": "Rau muống",
-     "vnd": 32217
+     "vnd": 33543
     },
     {
      "name": "Cá thu",
-     "vnd": 276714
+     "vnd": 278962
     },
     {
      "name": "Cà chua",
-     "vnd": 37400
+     "vnd": 36950
     },
     {
      "name": "Thịt bò",
-     "vnd": 284941
+     "vnd": 279321
     },
     {
      "name": "Gà ta",
-     "vnd": 125167
+     "vnd": 116486
     },
     {
      "name": "Dưa hấu",
-     "vnd": 19542
+     "vnd": 20207
     },
     {
      "name": "Hành tây",
-     "vnd": 36325
+     "vnd": 32200
     },
     {
      "name": "Khoai tây Đà Lạt",
-     "vnd": 37158
+     "vnd": 38686
     },
     {
      "name": "Đậu hũ trắng",
-     "vnd": 44209
+     "vnd": 51715
     },
     {
      "name": "Trứng gà",
-     "vnd": 27533
+     "vnd": 27386
     },
     {
      "name": "Cá diêu hồng",
-     "vnd": 85000
+     "vnd": 90571
     }
    ],
    "App": [
     {
      "name": "Thịt heo ba chỉ",
-     "vnd": 187017
+     "vnd": 182478
     },
     {
      "name": "Rau muống",
-     "vnd": 39436
+     "vnd": 40924
     },
     {
      "name": "Cá thu",
-     "vnd": 307450
+     "vnd": 315524
     },
     {
      "name": "Cà chua",
-     "vnd": 39417
+     "vnd": 41157
     },
     {
      "name": "Thịt bò",
-     "vnd": 314550
+     "vnd": 305450
     },
     {
      "name": "Gà ta",
-     "vnd": 142225
+     "vnd": 129050
     },
     {
      "name": "Dưa hấu",
-     "vnd": 23524
+     "vnd": 25257
     },
     {
      "name": "Hành tây",
-     "vnd": 40775
+     "vnd": 42107
     },
     {
      "name": "Khoai tây Đà Lạt",
-     "vnd": 40832
+     "vnd": 42235
     },
     {
      "name": "Đậu hũ trắng",
-     "vnd": 50095
+     "vnd": 54362
     },
     {
      "name": "Trứng gà",
-     "vnd": 32558
+     "vnd": 32629
     },
     {
      "name": "Cá diêu hồng",
-     "vnd": 110255
+     "vnd": 125333
     }
    ]
   },
   "top_item": "Thịt bò",
   "top_item_share_pct": {
-   "Chợ": 25.3,
-   "Siêu thị": 24.0,
-   "App": 23.7
+   "Chợ": 25.4,
+   "Siêu thị": 23.7,
+   "App": 23.6
   }
  },
  "fee": {
   "one_order_vnd": 23297,
-  "app_with_fee_vnd": 1351431,
-  "app_with_fee_pct_over_market": 28.7
+  "app_with_fee_vnd": 1359803,
+  "app_with_fee_pct_over_market": 31.5
  },
  "weekly": {
   "basket_vnd": {
    "Chợ": [
     1072000,
-    1090000,
+    1086500,
     1002333,
-    null,
-    1050350,
-    null,
-    1032850,
+    936300,
+    1045850,
+    1042150,
+    1019350,
     1054750
    ],
    "Siêu thị": [
     1135508,
-    1201700,
+    1213867,
     1155033,
-    1079400,
-    1231583,
-    null,
-    1194600,
+    1092733,
+    1240750,
+    1213583,
+    1201683,
     1195955
    ],
    "App": [
-    1373740,
-    1408850,
-    1242812,
+    1376840,
+    1418314,
+    1289717,
+    1210769,
+    1350781,
+    1371335,
     null,
-    1343745,
-    null,
-    1261875,
     1337786
    ]
   },
-  "app_gap_min_pct": 22.2,
-  "app_gap_max_pct": 29.3,
+  "app_gap_min_pct": 26.8,
+  "app_gap_max_pct": 31.6,
   "super_gap_min_pct": 5.9,
-  "super_gap_max_pct": 17.3
+  "super_gap_max_pct": 18.6,
+  "app_week7_estimate_vnd": 1349687,
+  "week7_tilapia_estimate_vnd": 120000,
+  "app_week7_estimate_gap_pct": 32.4
  },
  "pairs": {
   "Siêu thị": {
-   "median_ratio": 1.18,
-   "n": 187,
-   "dearer_pct": 89
+   "median_ratio": 1.19,
+   "n": 191,
+   "dearer_pct": 90
   },
   "App": {
-   "median_ratio": 1.34,
-   "n": 180,
+   "median_ratio": 1.35,
+   "n": 185,
    "dearer_pct": 94
   }
  },
  "groups": {
   "Large channel gap": {
    "items": [
-    "Rau muống",
-    "Đậu hũ trắng",
-    "Cá diêu hồng",
     "Hành tây",
+    "Cá diêu hồng",
+    "Đậu hũ trắng",
+    "Rau muống",
     "Dưa hấu",
     "Cà chua"
    ],
    "codes": [
-    "SP02",
-    "SP10",
-    "SP12",
     "SP08",
+    "SP12",
+    "SP10",
+    "SP02",
     "SP07",
     "SP04"
    ],
-   "app_median_pct": 67,
+   "app_median_pct": 81,
    "app_min_pct": 34,
-   "app_max_pct": 74
+   "app_max_pct": 97
   },
   "Small channel gap": {
    "items": [
@@ -295,82 +299,217 @@
  },
  "app_by_item": [
   {
-   "code": "SP02",
-   "name": "Rau muống",
+   "code": "SP08",
+   "name": "Hành tây",
    "group": "Large channel gap",
-   "app_pct": 74
-  },
-  {
-   "code": "SP10",
-   "name": "Đậu hũ trắng",
-   "group": "Large channel gap",
-   "app_pct": 73
+   "app_pct": 97,
+   "super_pct": 48
   },
   {
    "code": "SP12",
    "name": "Cá diêu hồng",
    "group": "Large channel gap",
-   "app_pct": 70
+   "app_pct": 93,
+   "super_pct": 32
   },
   {
-   "code": "SP08",
-   "name": "Hành tây",
+   "code": "SP10",
+   "name": "Đậu hũ trắng",
    "group": "Large channel gap",
-   "app_pct": 65
+   "app_pct": 89,
+   "super_pct": 80
+  },
+  {
+   "code": "SP02",
+   "name": "Rau muống",
+   "group": "Large channel gap",
+   "app_pct": 74,
+   "super_pct": 38
   },
   {
    "code": "SP07",
    "name": "Dưa hấu",
    "group": "Large channel gap",
-   "app_pct": 62
+   "app_pct": 62,
+   "super_pct": 29
   },
   {
    "code": "SP11",
    "name": "Trứng gà",
    "group": "Small channel gap",
-   "app_pct": 41
+   "app_pct": 41,
+   "super_pct": 19
   },
   {
    "code": "SP04",
    "name": "Cà chua",
    "group": "Large channel gap",
-   "app_pct": 34
+   "app_pct": 34,
+   "super_pct": 27
   },
   {
    "code": "SP03",
    "name": "Cá thu",
    "group": "Small channel gap",
-   "app_pct": 27
+   "app_pct": 27,
+   "super_pct": 14
   },
   {
    "code": "SP09",
    "name": "Khoai tây Đà Lạt",
    "group": "Small channel gap",
-   "app_pct": 25
+   "app_pct": 25,
+   "super_pct": 14
   },
   {
    "code": "SP05",
    "name": "Thịt bò",
    "group": "Small channel gap",
-   "app_pct": 16
+   "app_pct": 16,
+   "super_pct": 6
   },
   {
    "code": "SP01",
    "name": "Thịt heo ba chỉ",
    "group": "Small channel gap",
-   "app_pct": 13
+   "app_pct": 13,
+   "super_pct": 7
   },
   {
    "code": "SP06",
    "name": "Gà ta",
    "group": "Small channel gap",
-   "app_pct": 12
+   "app_pct": 12,
+   "super_pct": 1
   }
  ],
  "saving": {
-  "app_minus_market_vnd": 277754,
-  "large_group_vnd": 119989,
-  "large_group_share_pct": 43
+  "app_minus_market_vnd": 302237,
+  "large_group_vnd": 138636,
+  "large_group_share_pct": 46,
+  "small_group_vnd": 163601,
+  "small_group_share_pct": 54,
+  "by_item": [
+   {
+    "code": "SP03",
+    "name": "Cá thu",
+    "group": "Small channel gap",
+    "vnd": 70881
+   },
+   {
+    "code": "SP12",
+    "name": "Cá diêu hồng",
+    "group": "Large channel gap",
+    "vnd": 57048
+   },
+   {
+    "code": "SP05",
+    "name": "Thịt bò",
+    "group": "Small channel gap",
+    "vnd": 42379
+   },
+   {
+    "code": "SP10",
+    "name": "Đậu hũ trắng",
+    "group": "Large channel gap",
+    "vnd": 24719
+   },
+   {
+    "code": "SP08",
+    "name": "Hành tây",
+    "group": "Large channel gap",
+    "vnd": 20514
+   },
+   {
+    "code": "SP01",
+    "name": "Thịt heo ba chỉ",
+    "group": "Small channel gap",
+    "vnd": 20192
+   },
+   {
+    "code": "SP02",
+    "name": "Rau muống",
+    "group": "Large channel gap",
+    "vnd": 16876
+   },
+   {
+    "code": "SP06",
+    "name": "Gà ta",
+    "group": "Small channel gap",
+    "vnd": 12193
+   },
+   {
+    "code": "SP04",
+    "name": "Cà chua",
+    "group": "Large channel gap",
+    "vnd": 10329
+   },
+   {
+    "code": "SP11",
+    "name": "Trứng gà",
+    "group": "Small channel gap",
+    "vnd": 9486
+   },
+   {
+    "code": "SP07",
+    "name": "Dưa hấu",
+    "group": "Large channel gap",
+    "vnd": 9150
+   },
+   {
+    "code": "SP09",
+    "name": "Khoai tây Đà Lạt",
+    "group": "Small channel gap",
+    "vnd": 8471
+   }
+  ]
+ },
+ "supermarket": {
+  "cheaper_than_app_vnd": 158302,
+  "cheaper_than_app_with_fee_vnd": 181599,
+  "meat_min_pct": 1,
+  "meat_max_pct": 7,
+  "tofu_pct": 80
+ },
+ "structure": {
+  "by_channel": {
+   "Chợ": {
+    "protein_vnd": 907929,
+    "beef_vnd": 263071,
+    "veg_vnd": 126340,
+    "protein_pct": 88,
+    "beef_pct": 25,
+    "veg_pct": 12
+   },
+   "Siêu thị": {
+    "protein_vnd": 1016618,
+    "beef_vnd": 279321,
+    "veg_vnd": 161586,
+    "protein_pct": 86,
+    "beef_pct": 24,
+    "veg_pct": 14
+   },
+   "App": {
+    "protein_vnd": 1144826,
+    "beef_vnd": 305450,
+    "veg_vnd": 191680,
+    "protein_pct": 86,
+    "beef_pct": 23,
+    "veg_pct": 14
+   }
+  },
+  "protein_min_pct": 86,
+  "protein_max_pct": 88,
+  "beef_min_pct": 23,
+  "beef_max_pct": 25,
+  "veg_min_pct": 12,
+  "veg_max_pct": 14
+ },
+ "bigidea": {
+  "save_min_pct": 21,
+  "save_max_pct": 24,
+  "save_fee_min_pct": 22,
+  "save_fee_max_pct": 25
  },
  "districts": {
   "within_5pct": 7,
@@ -382,24 +521,24 @@
     "gap_pct": 10.4
    },
    {
+    "name": "Hành tây",
+    "gap_pct": 4.6
+   },
+   {
     "name": "Thịt heo ba chỉ",
     "gap_pct": 1.4
+   },
+   {
+    "name": "Cá diêu hồng",
+    "gap_pct": 0.9
    },
    {
     "name": "Cá thu",
     "gap_pct": 0.4
    },
    {
-    "name": "Hành tây",
-    "gap_pct": -0.3
-   },
-   {
     "name": "Đậu hũ trắng",
-    "gap_pct": -0.4
-   },
-   {
-    "name": "Cá diêu hồng",
-    "gap_pct": -3.3
+    "gap_pct": -0.7
    },
    {
     "name": "Thịt bò",
@@ -431,7 +570,7 @@
   "basket_change_pct": {
    "Chợ": -1.6,
    "Siêu thị": 5.3,
-   "App": -5.0
+   "App": -5.7
   },
   "cpi_october_pct": 0.62
  },
@@ -453,6 +592,11 @@
   "median_s": {
    "2D": 12.0,
    "3D": 24.5
-  }
+  },
+  "right": {
+   "2D": 11,
+   "3D": 12
+  },
+  "answers": 15
  }
 }

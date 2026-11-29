@@ -2,7 +2,7 @@
 
 My group uses one primary dataset and three public datasets. Each card below says where the data come from, what one row means, what my group changed, and what the data cannot tell us. Module M2 of `notebooks/P10_Final_Team10.ipynb` reads every file listed here, and the script `data/raw/download_raw.py` downloads them again.
 
-Last update: 15 November 2026.
+Last update: 23 November 2026.
 
 ## 1. Team price sheet (primary data)
 
@@ -14,7 +14,7 @@ Last update: 15 November 2026.
 | Unit of observation | One price of one item, in one channel, one district and one week |
 | Design | 12 items × 3 channels (wet market, supermarket, delivery app) × 2 districts (Quận 10, Quận 3) × 8 weeks = 576 planned prices |
 | Collection period | Week 1 starts on Monday 12 October 2026; week 8 ends on 6 December 2026 |
-| Status now | Snapshot of 15 November 2026: all eight weeks are entered (576 prices, 558 usable). The 216 prices of weeks 6 to 8 carry dates from 18 to 30 November, later than the export; they stay in the analysis with the flag `future_date`, and the team checks their dates against the photos |
+| Status now | Snapshot of 23 November 2026: all eight weeks are entered (576 prices, 568 usable), with the tofu prices that the team corrected that day. The 108 prices of weeks 7 and 8 carry dates from 26 to 30 November, later than the export; they stay in the analysis with the flag `future_date`, and the team checks their dates against the photos |
 | Evidence | A photo of the price tag or a screenshot of the app. The photo column is optional in the sheet; the photos stay in `evidence/`, which git ignores |
 | Licence | Our own data. My group will share the clean table with the course only |
 
@@ -22,25 +22,26 @@ Last update: 15 November 2026.
 
 **What my group changed.** Every change is a function in the notebook, and `data/clean/cleaning_log.csv` lists the rule, the reason and the number of rows it touched. The main rules are the following.
 
-| Rule | Rows touched (all 576 rows of the snapshot of 15 November 2026) |
+| Rule | Rows touched (all 576 rows of the snapshot of 23 November 2026) |
 |---|---|
 | Grab Mart and Shopee Mart become channel "App"; the app name moves to its own column | all App rows |
 | A date typed in 2027 goes back to 2026 | 1 |
-| A price dated after the export is flagged `future_date` for a check against its photo; it stays in the analysis | 216 |
+| A price dated after the export is flagged `future_date` for a check against its photo; it stays in the analysis | 108 |
 | A quantity that the sheet turned into a date (2.5 read as 2 May) becomes a number again | 2 |
 | The price of an out of stock item is removed; the row stays | 1 |
 | Grams become kilograms, millilitres become litres; a tofu piece counts as 0.2 kg | 106 prices converted; 6 tofu prices rest on the 0.2 kg assumption |
+| A tofu price under 20,000 VND written as "1 kg" is one piece (0.2 kg) at the wet market and one pack (240 g at the supermarket, 280 g on the app) | 30 |
 | Times become HH:MM | 563 |
-| A price above twice or below half the item median is flagged, not deleted | 16 |
+| A price above twice or below half the item median is flagged, not deleted | 11 |
 
 **Known limits.**
 
 1. Two supermarket prices in week 1 (tomato and watermelon) come from the Co.op Online website. The website shows one price for the whole city, so the two districts have the same value.
 2. The App price does not include the delivery fee. My group stores the fee in its own column, because a student who orders several items pays the fee only once.
-3. Dates later than the export: weeks 6 to 8 carry dates from 18 to 30 November, later than the export of 15 November 2026. The team lead confirmed that the sheet holds all eight weeks, so the pipeline keeps these prices and flags them `future_date`. The team checks the dates against the photos and corrects the date column if it was typed wrongly.
-4. Sixteen prices are flagged as far from their item's median. Some look like a different pack written as 1 kg (watermelon at 320,000 VND per kg on the app, red tilapia at 65,000 VND for 300 g), and the six tofu prices of week 6 (7,000 to 16,500 VND per kg) look like prices per piece; the team checks them against the screenshots. One onion price on the app is per bulb ("củ") and has no weight.
+3. Dates later than the export: weeks 7 and 8 carry dates from 26 to 30 November, later than the export of 23 November 2026. The team lead confirmed that the sheet holds all eight weeks, so the pipeline keeps these prices and flags them `future_date`. The team checks the dates against the photos and corrects the date column if it was typed wrongly.
+4. Six prices are flagged because they lie above twice or below half the median of the same item in the same channel. Some look like a different pack written as 1 kg (watermelon at 320,000 VND per kg and beef at 28,000 VND per kg on the app); two red tilapia prices on the app in week 7 and one onion price at the wet market in week 4 may be real. The team checks them against the screenshots. Until 23 November 2026 the rule compared each price with all three channels and flagged eleven prices. One onion price on the app is per bulb ("củ") and has no weight.
 5. Thirteen week 2 rows have no time.
-6. The 0.2 kg weight of a tofu piece comes from the item specification. A member still needs to weigh one piece to check it.
+6. The 0.2 kg weight of a tofu piece comes from the item specification, and the pack weights of the supermarket (240 g) and the app (280 g) are the medians that members wrote in weeks 1, 3 and 8. On 23 November 2026 the team re-entered the tofu prices of weeks 2, 4, 5 and 7 as prices of one piece or pack but kept "1 kg" in the unit column, as in week 6; 36 tofu prices rest on these weights. A member still needs to weigh one piece and write the pack weights in the sheet.
 7. Eight weeks in two districts cannot describe the whole city or a whole year. My group reports the results as a case study of two central districts in autumn 2026.
 
 ## 2. NSO Viet Nam, monthly consumer price index

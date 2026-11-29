@@ -8,21 +8,21 @@ window.P10 = (() => {
     const carry = pose === "carry" ? '<use href="#basket" x="-4" y="-78" width="44" height="30"/>' : "";
     return `<g class="student ${pose || ""}">
       <g class="torso-g">
-        <rect x="-31" y="-121" width="20" height="46" rx="8" fill="#8FE3D6" stroke="#2B2A6B" stroke-width="2.5"/>
-        <g class="limb leg-back"><rect x="-7" y="-64" width="13" height="58" rx="6" fill="#3B3592"/><ellipse cx="0" cy="-6" rx="11" ry="6" fill="#F36FA9" stroke="#2B2A6B" stroke-width="2"/></g>
+        <rect x="-31" y="-121" width="20" height="46" rx="8" fill="#8DBE7C" stroke="#211B17" stroke-width="2.5"/>
+        <g class="limb leg-back"><rect x="-7" y="-64" width="13" height="58" rx="6" fill="#1F3D55"/><ellipse cx="0" cy="-6" rx="11" ry="6" fill="#C3352B" stroke="#211B17" stroke-width="2"/></g>
         <g class="limb arm-back"><rect x="-5" y="-118" width="10" height="46" rx="5" fill="#E8B998"/></g>
-        <rect x="-19" y="-125" width="38" height="68" rx="15" fill="#FFF4DC" stroke="#2B2A6B" stroke-width="2.5"/>
-        <path d="M-10 -123 L0 -111 L10 -123" fill="none" stroke="#F36FA9" stroke-width="3" stroke-linejoin="round"/>
-        <g class="limb leg-front"><rect x="-7" y="-64" width="13" height="58" rx="6" fill="#4B47A8"/><ellipse cx="0" cy="-6" rx="11" ry="6" fill="#F36FA9" stroke="#2B2A6B" stroke-width="2"/></g>
+        <rect x="-19" y="-125" width="38" height="68" rx="15" fill="#FFF4DC" stroke="#211B17" stroke-width="2.5"/>
+        <path d="M-10 -123 L0 -111 L10 -123" fill="none" stroke="#C3352B" stroke-width="3" stroke-linejoin="round"/>
+        <g class="limb leg-front"><rect x="-7" y="-64" width="13" height="58" rx="6" fill="#2E5784"/><ellipse cx="0" cy="-6" rx="11" ry="6" fill="#C3352B" stroke="#211B17" stroke-width="2"/></g>
         <g class="head">
-          <circle cx="0" cy="-151" r="25" fill="#FFD3B0" stroke="#2B2A6B" stroke-width="2.5"/>
-          <path d="M-27 -150 C-30 -186 28 -188 27 -152 C17 -167 -9 -170 -27 -150 Z" fill="#2B2A6B"/>
-          <ellipse class="eye" cx="-9" cy="-149" rx="2.6" ry="3.4" fill="#2B2A6B"/>
-          <ellipse class="eye" cx="9" cy="-149" rx="2.6" ry="3.4" fill="#2B2A6B"/>
+          <circle cx="0" cy="-151" r="25" fill="#FFD3B0" stroke="#211B17" stroke-width="2.5"/>
+          <path d="M-27 -150 C-30 -186 28 -188 27 -152 C17 -167 -9 -170 -27 -150 Z" fill="#211B17"/>
+          <ellipse class="eye" cx="-9" cy="-149" rx="2.6" ry="3.4" fill="#211B17"/>
+          <ellipse class="eye" cx="9" cy="-149" rx="2.6" ry="3.4" fill="#211B17"/>
           <circle cx="-15" cy="-140" r="4" fill="#F7A9B8" opacity=".85"/><circle cx="15" cy="-140" r="4" fill="#F7A9B8" opacity=".85"/>
-          <path d="M-6 -137 Q0 -131 6 -137" fill="none" stroke="#2B2A6B" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M-6 -137 Q0 -131 6 -137" fill="none" stroke="#211B17" stroke-width="2.2" stroke-linecap="round"/>
         </g>
-        <g class="limb arm-front"><rect x="-5" y="-118" width="10" height="46" rx="5" fill="#FFD3B0" stroke="#2B2A6B" stroke-width="1.5"/></g>
+        <g class="limb arm-front"><rect x="-5" y="-118" width="10" height="46" rx="5" fill="#FFD3B0" stroke="#211B17" stroke-width="1.5"/></g>
         ${carry}
       </g>
     </g>`;
