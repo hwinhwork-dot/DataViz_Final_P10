@@ -14,6 +14,12 @@ Every member and every AI agent adds an entry **at the top** of this file in the
 
 ---
 
+## 2026-11-30 · The week 7 estimate also in Chart 4 and in the M5 dashboard; Hình 10 corrected
+**Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
+**Changed:** A member saw three charts with holes on the branch `thao`. That branch stops on 19 November and still uses the export of 15 November, in which white tofu (week 6) and onion (week 4) had no usable price. On `main`, with the export of 23 November, the only hole left was week 7 of the app (red tilapia). Chart 3 already showed that week as a dashed estimate, and now Chart 4 (as an index, 98.0) and the weekly panel of the M5 dashboard show it in the same way, as the presentation site does. No number uses the estimate. The caption of Hình 10 on the analysis site said that the app basket fell 5% while the chart says 6% (5.7%); it now says 6%, and the captions of Hình 10 and Hình 12 mention the estimate. The notebook ran again from top to bottom with no error; besides the two charts, only the run date of `data/clean/cleaning_log.csv` changed.
+**Files:** `notebooks/P10_Final_Team10.ipynb`, `report/figures/m4_chart4_index_vs_cpi.png`, `report/figures/m5_dashboard_v1.png`, `report/figures/m5_dashboard_v1.pdf`, `data/clean/cleaning_log.csv`, `site/index.html`, `report/ai_log.md`, `CHANGELOG.md`.
+**Next:** Members who still work on an old branch (for example `thao`) switch to `main` and pull before they run the notebook, so that they use the export of 23 November.
+
 ## 2026-11-29 · Week 7 of the app drawn as a dashed estimate in Chart 3, on the analysis site and in the slides
 **Who:** Nguyễn Hoàng Minh (Claude Code, Claude Opus 5.5)
 **Changed:** Since 24 November the presentation site has shown the app basket of week 7 as a dashed estimate (comment [b] of the script), while Chart 3 of M4.3, Hình 8 of the analysis site and slide 6 still left a gap. All of them now show the same estimate. Red tilapia, which has no usable app price in week 7, takes its mean app price of weeks 6 and 8 (120,083 VND per kg), so the app basket of week 7 is about 1,349,687 VND, 32.4% above the wet market. The estimate has an open point on a dashed line and a note under the chart. The data keep the gap, and no number of the analysis uses the estimate, so the title still gives 27% to 32% for the complete weeks. The notebook ran again from top to bottom with no error, and only Chart 3 changed. The AI log appendix of the notebook now also holds the rows of 24 to 29 November.
